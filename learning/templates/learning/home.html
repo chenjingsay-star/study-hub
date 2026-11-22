@@ -15,7 +15,18 @@
         <span class="brand-mark" aria-hidden="true">s</span>
         <span>study<span class="wordmark-light">hub</span></span>
       </a>
-      <span class="header-note">A little progress, every day</span>
+      <div class="account-nav">
+        {% if user.is_authenticated %}
+          <span class="header-note">Welcome, <strong>{{ user.username }}</strong></span>
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="account-link" type="submit">Log out</button>
+          </form>
+        {% else %}
+          <a class="account-link" href="{% url 'login' %}">Log in</a>
+          <a class="account-link account-link-primary" href="{% url 'learning:signup' %}">Sign up</a>
+        {% endif %}
+      </div>
     </header>
 
     <section class="home-intro" aria-labelledby="welcome-title">

@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · Study Hub</title>
+  <link rel="stylesheet" href="{% static 'learning/site.css' %}">
+</head>
+<body>
+  <main class="auth-shell">
+    <a class="wordmark" href="{% url 'learning:home' %}"><span class="brand-mark" aria-hidden="true">s</span><span>study<span class="wordmark-light">hub</span></span></a>
+    <section class="auth-card">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>Log in</h1>
+      <p class="auth-copy">Pick up where your curiosity left off.</p>
+      {% if form.errors %}<p class="form-error">Your username and password did not match. Please try again.</p>{% endif %}
+      <form method="post">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <div class="form-field"><label for="id_username">Username</label>{{ form.username }}</div>
+        <div class="form-field"><label for="id_password">Password</label>{{ form.password }}</div>
+        <button class="button-primary" type="submit">Log in</button>
+      </form>
+      <p class="auth-switch">New to Study Hub? <a href="{% url 'learning:signup' %}">Create an account</a></p>
+    </section>
+  </main>
+</body>
+</html>

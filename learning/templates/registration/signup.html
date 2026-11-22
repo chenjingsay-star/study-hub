@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up · Study Hub</title>
+  <link rel="stylesheet" href="{% static 'learning/site.css' %}">
+</head>
+<body>
+  <main class="auth-shell">
+    <a class="wordmark" href="{% url 'learning:home' %}"><span class="brand-mark" aria-hidden="true">s</span><span>study<span class="wordmark-light">hub</span></span></a>
+    <section class="auth-card">
+      <p class="eyebrow">GET STARTED</p>
+      <h1>Create your account</h1>
+      <p class="auth-copy">Make a space for your learning journey.</p>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+          <div class="form-field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="help-text">{{ field.help_text|safe }}</div>{% endif %}
+            {{ field.errors }}
+          </div>
+        {% endfor %}
+        <button class="button-primary" type="submit">Create account</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+    </section>
+  </main>
+</body>
+</html>

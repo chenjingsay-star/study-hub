@@ -28,6 +28,25 @@ a { color: inherit; text-decoration: none; }
 .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; background: var(--deep-green); color: var(--green); font: 800 19px 'Manrope', sans-serif; }
 .wordmark-light { color: #829087; font-weight: 500; }
 .header-note { color: var(--muted); font-size: 12px; }
+.account-nav { display: flex; align-items: center; gap: 14px; }
+.account-nav form { margin: 0; }
+.account-link { padding: 8px 12px; border: 1px solid #dfe5d9; border-radius: 8px; background: transparent; color: var(--deep-green); font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
+.account-link-primary { background: var(--deep-green); color: white; }
+.header-note strong { color: var(--deep-green); }
+.auth-shell { width: min(440px, calc(100% - 36px)); margin: 38px auto; }
+.auth-shell > .wordmark { margin-bottom: 34px; }
+.auth-card { padding: 30px; border: 1px solid #e3e6df; border-radius: 16px; background: #fff; }
+.auth-card h1 { margin: 12px 0 8px; font-size: 34px; letter-spacing: -1.5px; }
+.auth-copy { margin-bottom: 24px; color: var(--muted); font-size: 13px; }
+.form-field { margin: 17px 0; }
+.form-field label { display: block; margin-bottom: 7px; color: #46534a; font-size: 12px; font-weight: 600; }
+.form-field input { width: 100%; padding: 11px 12px; border: 1px solid #dfe5d9; border-radius: 8px; background: #fbfcfa; font: 14px 'DM Sans', sans-serif; }
+.form-field ul { padding-left: 18px; color: #a34b3d; font-size: 11px; }
+.help-text { margin-top: 6px; color: #838d85; font-size: 10px; line-height: 1.5; }
+.button-primary { width: 100%; margin-top: 7px; padding: 12px; border: 0; border-radius: 8px; background: var(--deep-green); color: white; font: 600 13px 'DM Sans', sans-serif; cursor: pointer; }
+.auth-switch { margin: 20px 0 0; color: var(--muted); text-align: center; font-size: 12px; }
+.auth-switch a { color: #42632f; font-weight: 700; }
+.form-error { padding: 10px 12px; border-radius: 8px; background: #fff1ed; color: #9d4639; font-size: 12px; }
 .home-intro { padding: 79px 0 68px; max-width: 620px; }
 .eyebrow { margin: 0; color: #78837b; font-size: 10px; font-weight: 700; letter-spacing: 1.55px; }
 .home-intro .eyebrow { display: flex; align-items: center; gap: 9px; }
