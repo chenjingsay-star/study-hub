@@ -52,8 +52,14 @@
         </div>
       </div>
 
+      <div class="science-toolbar">
+        <label class="science-search-label" for="science-search">Find a topic or quiz</label>
+        <div class="science-search-wrap"><span aria-hidden="true">⌕</span><input id="science-search" type="search" placeholder="Try ‘plants’, ‘energy’ or ‘rocks’" autocomplete="off" data-science-search></div>
+        <p class="search-status" aria-live="polite" data-search-status>Showing all four study topics and quizzes.</p>
+      </div>
+
       <div class="study-topic-grid science-four-grid">
-        <article class="study-topic-card topic-chemistry">
+        <article class="study-topic-card topic-chemistry" data-search-card data-search-text="chemistry matter atoms reactions materials mixtures energy changes elements compounds solutions acids">
           <span class="topic-icon" aria-hidden="true">⚗</span><p class="eyebrow">01 · CHEMISTRY</p>
           <h3>Matter & materials</h3>
           <ol class="study-sentences">
@@ -70,7 +76,7 @@
           </ol>
         </article>
 
-        <article class="study-topic-card topic-plants">
+        <article class="study-topic-card topic-plants" data-search-card data-search-text="life science plants animals biology cells photosynthesis genetics ecosystems food webs">
           <span class="topic-icon" aria-hidden="true">✿</span><p class="eyebrow">02 · LIFE SCIENCE</p>
           <h3>Plants, animals & cells</h3>
           <ol class="study-sentences">
@@ -87,7 +93,7 @@
           </ol>
         </article>
 
-        <article class="study-topic-card topic-rocks">
+        <article class="study-topic-card topic-rocks" data-search-card data-search-text="earth science rocks minerals water weather climate geology environment tectonic plates">
           <span class="topic-icon" aria-hidden="true">◈</span><p class="eyebrow">03 · EARTH SCIENCE</p>
           <h3>Rocks, water & weather</h3>
           <ol class="study-sentences">
@@ -104,7 +110,7 @@
           </ol>
         </article>
 
-        <article class="study-topic-card topic-physics">
+        <article class="study-topic-card topic-physics" data-search-card data-search-text="physics forces energy motion waves light electricity scientific thinking evidence">
           <span class="topic-icon" aria-hidden="true">↗</span><p class="eyebrow">04 · PHYSICS & METHODS</p>
           <h3>Forces, energy & evidence</h3>
           <ol class="study-sentences">
@@ -135,7 +141,7 @@
 
       <div class="quiz-grid extended-quiz-grid">
         {% for quiz in quizzes %}
-          <details class="quiz-card extended-quiz-card" id="quiz-card-{{ quiz.id }}" {% if quiz.result %}open{% endif %}>
+          <details class="quiz-card extended-quiz-card" id="quiz-card-{{ quiz.id }}" data-search-card data-search-text="{{ quiz.title }} {{ quiz.description }}" data-quiz-id="{{ quiz.id }}" {% if quiz.result %}open{% endif %}>
             <summary class="quiz-summary">
               <span class="quiz-number">{{ quiz.number }}</span>
               <span class="quiz-summary-copy">
@@ -193,5 +199,6 @@
 
     <footer class="site-footer"><span>STUDY HUB · SCIENCE</span><span>Keep wondering. Keep learning.</span></footer>
   </main>
+  <script src="{% static 'learning/site.js' %}" defer></script>
 </body>
 </html>

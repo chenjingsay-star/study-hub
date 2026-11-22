@@ -35,6 +35,20 @@
       <p class="intro-copy">Choose a subject and take the next small step. Your learning journey starts here.</p>
     </section>
 
+    <section class="home-progress" aria-labelledby="progress-title" data-progress-dashboard>
+      <div class="progress-copy">
+        <p class="eyebrow">YOUR LEARNING PATH</p>
+        <h2 id="progress-title">A little progress adds up.</h2>
+        <p>Finish a science quiz to see your progress here. Your scores stay saved in this browser.</p>
+        <a class="progress-cta" href="{% url 'learning:science' %}">Continue with science <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="progress-meter-card">
+        <div class="progress-meter-heading"><span>Science quizzes</span><strong data-progress-count>0 of 4</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="Science quizzes completed" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-progress-track><span></span></div>
+        <p data-progress-message>Choose a topic and take your first quiz when you’re ready.</p>
+      </div>
+    </section>
+
     <section class="subjects" aria-labelledby="subjects-title">
       <div class="section-heading">
         <div>
@@ -62,5 +76,6 @@
 
     <footer class="site-footer"><span>STUDY HUB</span><span>Keep wondering. Keep learning.</span></footer>
   </main>
+  <script src="{% static 'learning/site.js' %}" defer></script>
 </body>
 </html>
