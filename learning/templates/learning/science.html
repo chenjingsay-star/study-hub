@@ -15,28 +15,162 @@
         <span class="brand-mark" aria-hidden="true">s</span>
         <span>study<span class="wordmark-light">hub</span></span>
       </a>
-      <span class="header-note">A little progress, every day</span>
+      <div class="account-nav">
+        {% if user.is_authenticated %}
+          <span class="header-note">Welcome, <strong>{{ user.username }}</strong></span>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="account-link" type="submit">Log out</button></form>
+        {% else %}
+          <a class="account-link" href="{% url 'login' %}">Log in</a>
+          <a class="account-link account-link-primary" href="{% url 'learning:signup' %}">Sign up</a>
+        {% endif %}
+      </div>
     </header>
 
     <a class="back-link" href="{% url 'learning:home' %}"><span aria-hidden="true">←</span> All subjects</a>
 
-    <section class="science-hero" aria-labelledby="science-title">
-      <p class="eyebrow">YOUR SCIENCE SPACE</p>
-      <h1 id="science-title">Science Study</h1>
-      <p>Welcome! Let’s start with our solar system: a family of planets, moons, and other objects orbiting the Sun.</p>
+    <section class="science-hero science-hero-expanded" aria-labelledby="science-title">
+      <div class="science-hero-copy">
+        <p class="eyebrow">SCIENCE · SPACE STUDY GUIDE</p>
+        <h1 id="science-title">Explore our<br><span>cosmic neighborhood.</span></h1>
+        <p>Use the 3D simulator, build your space-science foundations, then check what you know with quick quizzes.</p>
+      </div>
+      <div class="hero-orbit-label" aria-hidden="true"><span class="hero-orbit-dot"></span> THE SOLAR SYSTEM</div>
     </section>
 
-    <section class="science-content" aria-labelledby="start-title">
-      <p class="eyebrow">A QUESTION TO BEGIN</p>
-      <h2 id="start-title">What makes a planet orbit the Sun?</h2>
-      <p>Explore the planets at your own pace. There’s always something new to notice when you look up.</p>
+    <div class="science-fact-strip" aria-label="Solar system at a glance">
+      <div><strong>1</strong><span>star at the center</span></div>
+      <div><strong>8</strong><span>recognized planets</span></div>
+      <div><strong>4 + 4</strong><span>rocky worlds and giant planets</span></div>
+    </div>
+
+    <section class="simulator-section" aria-labelledby="simulator-heading">
+      <div class="section-heading science-section-heading">
+        <div>
+          <p class="eyebrow">START BY EXPLORING</p>
+          <h2 id="simulator-heading">The Solar System Simulator</h2>
+        </div>
+        <a class="text-link" href="{% url 'learning:solar_system' %}" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="simulator-frame-wrap">
+        <iframe class="simulator-frame" src="{% url 'learning:solar_system' %}" title="Interactive 3D solar system simulator" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <p class="simulator-caption">Choose a planet, adjust orbit speed, and explore its facts. The model is designed for exploration, so planet sizes and distances are not to scale.</p>
     </section>
 
-    <a class="simulator-link" href="{% url 'learning:solar_system' %}">
-      <span class="simulator-icon" aria-hidden="true">◎</span>
-      <span class="simulator-copy"><strong>Open the 3D Solar System</strong><small>Explore the planets in the interactive simulator</small></span>
-      <span class="simulator-arrow" aria-hidden="true">↗</span>
-    </a>
+    <section class="quiz-section" aria-labelledby="quiz-heading">
+      <div class="section-heading science-section-heading">
+        <div>
+          <p class="eyebrow">PAUSE AND RECALL</p>
+          <h2 id="quiz-heading">Quick science quizzes</h2>
+          <p class="section-description">Choose one answer for each question, then check your answers to see your score and explanations.</p>
+        </div>
+        <span class="study-time">3 QUIZZES · 9 QUESTIONS</span>
+      </div>
+
+      <div class="quiz-grid">
+        {% for quiz in quizzes %}
+          <article class="quiz-card" aria-labelledby="quiz-title-{{ quiz.id }}">
+            <div class="quiz-card-heading">
+              <span class="quiz-number">{{ quiz.number }}</span>
+              <div><p class="eyebrow">KNOWLEDGE CHECK</p><h3 id="quiz-title-{{ quiz.id }}">{{ quiz.title }}</h3></div>
+            </div>
+            <p class="quiz-description">{{ quiz.description }}</p>
+            {% if quiz.result %}
+              <div class="quiz-score" role="status">
+                <strong>{{ quiz.result.score }} / {{ quiz.result.total }}</strong>
+                <span>{% if quiz.result.score == quiz.result.total %}Excellent work — you’ve got it.{% elif quiz.result.score > 0 %}Good progress. Review the notes below and try again.{% else %}A fresh start. Read the explanations, then give it another go.{% endif %}</span>
+              </div>
+            {% endif %}
+            <form method="post" class="quiz-form">
+              {% csrf_token %}
+              <input type="hidden" name="quiz_id" value="{{ quiz.id }}">
+              {% for question in quiz.questions %}
+                <fieldset class="quiz-question">
+                  <legend><span class="question-number">{{ forloop.counter|stringformat:"02d" }}</span>{{ question.prompt }}</legend>
+                  <div class="quiz-choices">
+                    {% for choice in question.choices %}
+                      <label class="quiz-choice" for="{{ quiz.id }}-{{ forloop.parentloop.counter }}-{{ forloop.counter }}">
+                        <input id="{{ quiz.id }}-{{ forloop.parentloop.counter }}-{{ forloop.counter }}" type="radio" name="answer_{{ forloop.parentloop.counter0 }}" value="{{ forloop.counter0 }}" {% if question.selected == forloop.counter0|stringformat:"s" %}checked{% endif %} required>
+                        <span>{{ choice }}</span>
+                      </label>
+                    {% endfor %}
+                  </div>
+                  {% if quiz.result %}
+                    <div class="answer-note {% if question.is_correct %}is-correct{% else %}is-incorrect{% endif %}">
+                      <strong>{% if question.is_correct %}Correct{% else %}Review this one{% endif %}</strong>
+                      <span>{% if not question.is_correct %}Answer: {{ question.correct_choice }}. {% endif %}{{ question.explanation }}</span>
+                    </div>
+                  {% endif %}
+                </fieldset>
+              {% endfor %}
+              <button class="quiz-submit" type="submit">Check answers <span aria-hidden="true">→</span></button>
+            </form>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="study-guide-section" aria-labelledby="guide-heading">
+      <div class="section-heading science-section-heading">
+        <div>
+          <p class="eyebrow">BUILD YOUR FOUNDATIONS</p>
+          <h2 id="guide-heading">Science study guide</h2>
+          <p class="section-description">A clear starting point for the big ideas behind space, Earth, matter, and life.</p>
+        </div>
+      </div>
+
+      <div class="study-topic-grid">
+        <article class="study-topic-card topic-space">
+          <span class="topic-icon" aria-hidden="true">✦</span><p class="eyebrow">ASTRONOMY</p>
+          <h3>Our place in space</h3>
+          <p>The Sun is a star. Its gravity keeps planets and smaller bodies in orbit. The eight planets travel around it in a set order.</p>
+          <div class="remember-note"><strong>Remember</strong><span>Mercury → Venus → Earth → Mars → Jupiter → Saturn → Uranus → Neptune</span></div>
+        </article>
+        <article class="study-topic-card topic-motion">
+          <span class="topic-icon" aria-hidden="true">↻</span><p class="eyebrow">PHYSICS</p>
+          <h3>Motion and energy</h3>
+          <p>A force can change an object’s motion. Gravity is an attractive force; it pulls objects toward one another and shapes planetary orbits.</p>
+          <div class="remember-note"><strong>Remember</strong><span>Rotation is a spin. Revolution is one trip around another object.</span></div>
+        </article>
+        <article class="study-topic-card topic-earth">
+          <span class="topic-icon" aria-hidden="true">◉</span><p class="eyebrow">EARTH SCIENCE</p>
+          <h3>Our changing planet</h3>
+          <p>Earth’s air, water, land, and living things interact. The water cycle moves water between the surface and atmosphere.</p>
+          <div class="remember-note"><strong>Remember</strong><span>Evaporation, condensation, and precipitation move water through the cycle.</span></div>
+        </article>
+        <article class="study-topic-card topic-life">
+          <span class="topic-icon" aria-hidden="true">❋</span><p class="eyebrow">LIFE SCIENCE</p>
+          <h3>Living systems</h3>
+          <p>Cells are the basic units of life. Organisms interact with one another and their environment in ecosystems.</p>
+          <div class="remember-note"><strong>Remember</strong><span>Plants use light energy to make sugars through photosynthesis.</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="planet-guide-section" aria-labelledby="planet-guide-heading">
+      <div class="section-heading science-section-heading">
+        <div><p class="eyebrow">PLANET FIELD NOTES</p><h2 id="planet-guide-heading">Meet the eight planets</h2></div>
+        <span class="study-time">IN ORDER FROM THE SUN</span>
+      </div>
+      <div class="planet-guide-grid">
+        <article class="planet-note mercury-note"><span class="planet-index">01 · INNER</span><h3>Mercury</h3><p>Smallest planet and closest to the Sun. Its surface is covered with impact craters.</p></article>
+        <article class="planet-note venus-note"><span class="planet-index">02 · INNER</span><h3>Venus</h3><p>A rocky world wrapped in a very thick atmosphere. Its surface is hotter than Mercury’s.</p></article>
+        <article class="planet-note earth-note"><span class="planet-index">03 · INNER</span><h3>Earth</h3><p>Our home planet, with liquid water on the surface and life we know of.</p></article>
+        <article class="planet-note mars-note"><span class="planet-index">04 · INNER</span><h3>Mars</h3><p>A cold, rocky planet with a rusty-red surface and evidence of ancient water.</p></article>
+        <article class="planet-note jupiter-note"><span class="planet-index">05 · OUTER</span><h3>Jupiter</h3><p>The largest planet: a gas giant with bands of clouds and enormous storms.</p></article>
+        <article class="planet-note saturn-note"><span class="planet-index">06 · OUTER</span><h3>Saturn</h3><p>A gas giant surrounded by a broad, bright system of icy rings.</p></article>
+        <article class="planet-note uranus-note"><span class="planet-index">07 · OUTER</span><h3>Uranus</h3><p>An ice giant that rotates on a steep tilt, making it appear to spin on its side.</p></article>
+        <article class="planet-note neptune-note"><span class="planet-index">08 · OUTER</span><h3>Neptune</h3><p>The most distant planet from the Sun, with a dynamic atmosphere and fast winds.</p></article>
+      </div>
+      <p class="planet-group-note"><strong>Two planet families:</strong> Mercury, Venus, Earth, and Mars are rocky terrestrial planets. Jupiter and Saturn are gas giants; Uranus and Neptune are ice giants.</p>
+    </section>
+
+    <section class="science-sources" aria-labelledby="sources-heading">
+      <div><p class="eyebrow">KEEP EXPLORING</p><h2 id="sources-heading">Trusted reading</h2></div>
+      <a href="https://science.nasa.gov/solar-system/planets/" target="_blank" rel="noopener">NASA · About the planets <span aria-hidden="true">↗</span></a>
+      <a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noopener">NASA · Solar System facts <span aria-hidden="true">↗</span></a>
+      <a href="https://science.nasa.gov/earth/facts/" target="_blank" rel="noopener">NASA · Facts about Earth <span aria-hidden="true">↗</span></a>
+    </section>
 
     <footer class="site-footer"><span>STUDY HUB · SCIENCE</span><span>Keep wondering. Keep learning.</span></footer>
   </main>
