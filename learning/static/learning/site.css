@@ -148,6 +148,37 @@ a.subject-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px #183
 .science-content { padding: 34px 2px 0; max-width: 680px; }
 .science-content h2 { margin: 0 0 9px; font: 700 21px 'Manrope', sans-serif; }
 .science-content p { margin: 0; color: #707a74; font-size: 13px; line-height: 1.8; }
+
+/* Expanded science study guides and long-form quizzes */
+.science-four-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.science-four-grid .study-topic-card { min-height: 0; }
+.study-sentences { margin: 0; padding-left: 20px; color: #68736c; font-size: 11px; line-height: 1.65; }
+.study-sentences li { padding-left: 3px; }
+.study-sentences li + li { margin-top: 5px; }
+.study-sentences li::marker { color: #88a56d; font-size: 10px; font-weight: 700; }
+.extended-quiz-section { padding: 35px; }
+.extended-quiz-grid { grid-template-columns: 1fr; gap: 10px; }
+.extended-quiz-card { padding: 0; overflow: clip; }
+.quiz-summary { min-height: 88px; padding: 17px 19px; display: flex; align-items: center; gap: 14px; list-style: none; cursor: pointer; }
+.quiz-summary::-webkit-details-marker { display: none; }
+.quiz-summary:focus-visible { outline: 3px solid #bce778; outline-offset: -4px; border-radius: 13px; }
+.quiz-summary:hover { background: #fbfcfa; }
+.quiz-summary-copy { min-width: 0; flex: 1; display: grid; gap: 3px; }
+.quiz-summary-copy .eyebrow { font-size: 8px; }
+.quiz-summary-copy strong { color: #24372b; font: 700 16px 'Manrope', sans-serif; letter-spacing: -.3px; }
+.quiz-summary-copy .quiz-description { min-height: 0; margin: 0; }
+.quiz-summary-score { padding: 7px 10px; border-radius: 20px; background: #edf5e5; color: #45623a; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.quiz-chevron { width: 29px; height: 29px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: #eef3e9; color: #52763b; font-size: 16px; transition: transform .18s ease; }
+.extended-quiz-card[open] .quiz-chevron { transform: rotate(45deg); }
+.extended-quiz-body { padding: 0 19px 19px; border-top: 1px solid #edf0eb; }
+.extended-quiz-body .quiz-score { margin-top: 15px; }
+.extended-quiz-card .quiz-question { padding: 16px 0; }
+.extended-quiz-card .quiz-question legend { font-size: 12px; }
+.extended-quiz-card .quiz-choice { font-size: 11px; }
+.extended-quiz-card .answer-note { font-size: 11px; }
+.extended-quiz-card .quiz-submit { min-height: 46px; font-size: 12px; }
+.science-sources { flex-wrap: wrap; }
+.science-sources > div { flex: 1 0 100%; }
 @media (max-width: 620px) {
   .page-shell { width: min(100% - 36px, 520px); }
   .site-header { height: 72px; }
@@ -177,12 +208,20 @@ a.subject-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px #183
   .quiz-grid { grid-template-columns: 1fr; }
   .quiz-description { min-height: 0; }
   .study-topic-grid { grid-template-columns: 1fr; }
+  .science-four-grid { grid-template-columns: 1fr; }
   .study-topic-card { min-height: 0; }
   .study-topic-card > p:not(.eyebrow) { min-height: 0; }
+  .extended-quiz-section { padding: 20px 14px; }
+  .quiz-summary { min-height: 77px; padding: 13px 12px; gap: 9px; }
+  .quiz-summary-copy strong { font-size: 14px; }
+  .quiz-summary-copy .quiz-description { font-size: 10px; }
+  .quiz-summary-score { padding: 6px 8px; font-size: 10px; }
+  .extended-quiz-body { padding: 0 12px 14px; }
   .science-sources { align-items: flex-start; flex-direction: column; }
 }
 
 @media (min-width: 621px) and (max-width: 980px) {
   .study-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .science-four-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .science-sources { flex-wrap: wrap; justify-content: flex-start; }
 }
