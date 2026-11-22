@@ -40,19 +40,12 @@
       <div class="hero-orbit-label" aria-hidden="true"><span class="hero-orbit-dot"></span> LEARN · CONNECT · APPLY</div>
     </section>
 
-    <section class="simulator-section" aria-labelledby="simulator-heading">
-      <div class="section-heading science-section-heading simulator-heading">
-        <div>
-          <p class="eyebrow">EXPLORE IN 3D</p>
-          <h2 id="simulator-heading">Solar System Simulator</h2>
-          <p class="section-description">Choose a world to learn about it, adjust the orbit speed, and try the planet quiz.</p>
-        </div>
-        <a class="text-link" href="{% url 'learning:solar_system' %}" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="simulator-frame-wrap">
-        <iframe class="simulator-frame" src="{% url 'learning:solar_system' %}" title="Interactive 3D solar system simulator" loading="eager" allowfullscreen></iframe>
-      </div>
-      <p class="simulator-caption">The model is designed for exploration, so planet sizes and distances are not to scale.</p>
+    <section class="simulator-section" aria-label="Solar System Simulator">
+      <a class="simulator-launch-card" href="{% url 'learning:solar_system' %}" target="_blank" rel="noopener">
+        <span class="simulator-launch-icon" aria-hidden="true">☼</span>
+        <span class="simulator-launch-copy"><strong>Solar System Simulator</strong><span>Explore the planets in an interactive 3D view.</span></span>
+        <span class="simulator-launch-action">Open simulator <span aria-hidden="true">↗</span></span>
+      </a>
     </section>
 
     <div class="science-fact-strip" aria-label="Science study guide overview">
