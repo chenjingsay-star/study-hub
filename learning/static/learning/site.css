@@ -85,34 +85,29 @@ a.subject-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px #183
 
 .science-shell { padding-bottom: 60px; }
 .back-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 27px; color: #66736a; font-size: 12px; }
-.science-hero { min-height: 400px; margin-top: 35px; padding: clamp(30px, 6vw, 66px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; position: relative; border-radius: 20px; background: radial-gradient(ellipse at 80% 40%, #2c5162 0, #172a37 30%, #101c25 65%, #0d171e 100%); color: white; }
-.science-hero::after { content: ''; position: absolute; width: 300px; height: 300px; right: 9%; top: 50%; transform: translateY(-50%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f5ce82, #ce783f 36%, #723c36 65%, #351f29 100%); box-shadow: 0 0 70px #d99b5b50, 0 0 0 28px #ffffff08, 0 0 0 60px #ffffff05; }
+.science-hero { min-height: 370px; margin-top: 35px; padding: clamp(30px, 6vw, 66px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; position: relative; border-radius: 20px; background: radial-gradient(ellipse at 80% 25%, #344c45 0, #172a37 34%, #101c25 70%, #0d171e 100%); color: white; }
+.science-hero::after { content: ''; position: absolute; width: 270px; height: 230px; right: 8%; top: 50%; transform: translateY(-50%); background: radial-gradient(circle at 20% 30%, #bce778 0 9px, transparent 10px), radial-gradient(circle at 63% 17%, #8fc5c1 0 14px, transparent 15px), radial-gradient(circle at 80% 68%, #e5b77d 0 11px, transparent 12px), radial-gradient(circle at 38% 82%, #e5eee1 0 7px, transparent 8px), linear-gradient(28deg, transparent 48.5%, #ffffff24 49%, #ffffff24 49.7%, transparent 50.2%), linear-gradient(154deg, transparent 49%, #ffffff24 49.5%, #ffffff24 50.2%, transparent 50.7%); opacity: .9; }
 .science-hero .eyebrow { position: relative; z-index: 1; color: #c7d7d2; }
 .science-hero h1 { position: relative; z-index: 1; margin: 18px 0 12px; font-size: clamp(44px, 6vw, 68px); letter-spacing: -3px; }
 .science-hero p:last-child { position: relative; z-index: 1; max-width: 390px; margin-bottom: 0; color: #ced9d9; font-size: 14px; line-height: 1.8; }
-.science-hero-expanded { min-height: 350px; }
+.science-hero-expanded { min-height: 330px; }
 .science-hero-copy { position: relative; z-index: 1; max-width: 610px; }
 .science-hero-copy h1 span { color: #c3e793; }
 .science-hero-copy p:last-child { max-width: 440px; }
-.hero-orbit-label { position: absolute; z-index: 1; right: 40px; bottom: 35px; display: flex; align-items: center; gap: 8px; color: #d6e1dc; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+.hero-orbit-label { position: absolute; z-index: 1; right: 40px; top: 35px; display: flex; align-items: center; gap: 8px; color: #d6e1dc; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
 .hero-orbit-dot { width: 7px; height: 7px; border-radius: 50%; background: #c3e793; box-shadow: 0 0 0 5px #c3e79322; }
 .science-fact-strip { margin: 20px 0 46px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #e2e7de; border-radius: 14px; background: #fff; }
 .science-fact-strip > div { min-height: 82px; padding: 15px 22px; display: flex; align-items: center; gap: 13px; }
 .science-fact-strip > div + div { border-left: 1px solid #e8ece5; }
 .science-fact-strip strong { color: #52763b; font: 800 25px 'Manrope', sans-serif; letter-spacing: -1px; }
 .science-fact-strip span { max-width: 130px; color: #707a74; font-size: 11px; line-height: 1.5; }
-.simulator-section, .quiz-section, .study-guide-section, .planet-guide-section { margin-top: 54px; }
+.quiz-section, .study-guide-section { margin-top: 48px; }
 .science-section-heading { align-items: end; margin-bottom: 18px; }
 .science-section-heading h2 { margin: 7px 0 0; font: 700 25px 'Manrope', sans-serif; letter-spacing: -.9px; }
 .section-description { max-width: 570px; margin: 9px 0 0; color: #707a74; font-size: 13px; line-height: 1.7; }
 .study-time { padding-bottom: 3px; color: #879189; font-size: 9px; font-weight: 700; letter-spacing: 1.25px; white-space: nowrap; }
-.text-link { display: inline-flex; align-items: center; gap: 8px; color: #4b6d36; font-size: 12px; font-weight: 700; }
-.text-link:hover { color: #203b2f; }
-.simulator-frame-wrap { overflow: hidden; border: 1px solid #263745; border-radius: 17px; background: #02040a; box-shadow: 0 18px 40px #16251e1a; }
-.simulator-frame { width: 100%; height: min(74vh, 700px); min-height: 560px; display: block; border: 0; background: #02040a; }
-.simulator-caption { margin: 10px 2px 0; color: #828c85; font-size: 11px; line-height: 1.6; }
 .quiz-section { padding: 35px; border: 1px solid #e1e7dc; border-radius: 20px; background: linear-gradient(135deg, #f0f5e9 0%, #f8f8f4 57%, #f4f6f1 100%); }
-.quiz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .quiz-card { min-width: 0; padding: 20px; border: 1px solid #e2e7de; border-radius: 14px; background: #fff; box-shadow: 0 6px 18px #263b2b08; }
 .quiz-card-heading { display: flex; align-items: center; gap: 12px; }
 .quiz-number { width: 35px; height: 35px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 11px; background: #eaf2df; color: #52763b; font: 800 13px 'Manrope', sans-serif; }
@@ -138,29 +133,14 @@ a.subject-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px #183
 .answer-note strong { font-size: 10px; }
 .answer-note.is-correct { background: #edf6e8; color: #3f6938; }
 .answer-note.is-incorrect { background: #fff3e7; color: #8a5b26; }
-.study-topic-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
-.study-topic-card { min-height: 275px; padding: 21px; border: 1px solid #e3e8e1; border-radius: 14px; background: #fff; }
+.study-topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.study-topic-card { min-height: 245px; padding: 21px; border: 1px solid #e3e8e1; border-radius: 14px; background: #fff; }
 .topic-icon { width: 37px; height: 37px; margin-bottom: 17px; display: grid; place-items: center; border-radius: 11px; background: #edf4e5; color: #5b7b40; font-size: 19px; }
 .study-topic-card .eyebrow { font-size: 8px; }
 .study-topic-card h3 { margin: 6px 0 8px; color: #25372b; font: 700 16px 'Manrope', sans-serif; letter-spacing: -.4px; }
 .study-topic-card > p:not(.eyebrow) { min-height: 67px; margin: 0; color: #737e76; font-size: 11px; line-height: 1.7; }
 .remember-note { margin-top: 15px; padding: 10px 11px; display: grid; gap: 4px; border-radius: 8px; background: #f5f7f2; color: #66736a; font-size: 10px; line-height: 1.55; }
 .remember-note strong { color: #4f6d3b; font-size: 9px; text-transform: uppercase; letter-spacing: .8px; }
-.planet-guide-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
-.planet-note { min-height: 130px; padding: 16px; border: 1px solid #e5e9e3; border-radius: 12px; background: #fff; }
-.planet-index { color: #8b968e; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
-.planet-note h3 { margin: 8px 0 5px; color: #28382f; font: 700 15px 'Manrope', sans-serif; }
-.planet-note p { margin: 0; color: #768078; font-size: 10px; line-height: 1.6; }
-.mercury-note { border-top: 3px solid #9a8c7d; }
-.venus-note { border-top: 3px solid #d7ad75; }
-.earth-note { border-top: 3px solid #6995bb; }
-.mars-note { border-top: 3px solid #c97659; }
-.jupiter-note { border-top: 3px solid #c99264; }
-.saturn-note { border-top: 3px solid #d0ba7f; }
-.uranus-note { border-top: 3px solid #7eb8bc; }
-.neptune-note { border-top: 3px solid #687ed0; }
-.planet-group-note { margin: 14px 0 0; padding: 14px 16px; border-left: 3px solid #a9c486; background: #f1f5eb; color: #69766d; font-size: 11px; line-height: 1.7; }
-.planet-group-note strong { color: #425b39; }
 .science-sources { margin: 52px 0 34px; padding: 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-top: 1px solid #e4e8e1; border-bottom: 1px solid #e4e8e1; }
 .science-sources h2 { margin: 5px 0 0; font: 700 16px 'Manrope', sans-serif; }
 .science-sources a { color: #557342; font-size: 10px; font-weight: 700; }
@@ -168,14 +148,6 @@ a.subject-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px #183
 .science-content { padding: 34px 2px 0; max-width: 680px; }
 .science-content h2 { margin: 0 0 9px; font: 700 21px 'Manrope', sans-serif; }
 .science-content p { margin: 0; color: #707a74; font-size: 13px; line-height: 1.8; }
-.simulator-link { max-width: 680px; margin-top: 30px; padding: 18px 20px; display: flex; align-items: center; gap: 15px; border: 1px solid #dfe5d9; border-radius: 14px; background: #fff; transition: transform .18s ease, box-shadow .18s ease; }
-.simulator-link:hover { transform: translateY(-2px); box-shadow: 0 12px 24px #183b2712; }
-.simulator-icon { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 12px; background: #e9f2df; color: #486b30; font-size: 26px; }
-.simulator-copy { display: flex; flex-direction: column; gap: 4px; }
-.simulator-copy strong { color: #26362d; font: 700 14px 'Manrope', sans-serif; }
-.simulator-copy small { color: #7a857d; font-size: 11px; }
-.simulator-arrow { margin-left: auto; color: #597744; font-size: 20px; }
-
 @media (max-width: 620px) {
   .page-shell { width: min(100% - 36px, 520px); }
   .site-header { height: 72px; }
@@ -187,35 +159,30 @@ a.subject-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px #183
   .subject-grid { grid-template-columns: 1fr; }
   .subject-card { min-height: 220px; }
   .science-hero { min-height: 440px; justify-content: flex-start; }
-  .science-hero::after { width: 210px; height: 210px; top: auto; right: 12%; bottom: 24px; transform: none; }
+  .science-hero::after { width: 175px; height: 145px; top: auto; right: 7%; bottom: 12px; transform: none; opacity: .65; }
   .science-hero p:last-child { max-width: 280px; }
   .science-hero-expanded { min-height: 390px; }
   .science-hero-copy { max-width: 100%; }
   .science-hero-copy h1 { font-size: clamp(38px, 11vw, 54px); letter-spacing: -2.5px; }
-  .hero-orbit-label { right: 23px; bottom: 22px; font-size: 8px; }
+  .hero-orbit-label { right: 18px; top: 19px; font-size: 7px; }
   .science-fact-strip { margin-bottom: 36px; }
   .science-fact-strip > div { min-height: 74px; padding: 10px; display: grid; gap: 2px; }
   .science-fact-strip strong { font-size: 20px; }
   .science-fact-strip span { font-size: 9px; }
-  .simulator-section, .quiz-section, .study-guide-section, .planet-guide-section { margin-top: 40px; }
+  .quiz-section, .study-guide-section { margin-top: 38px; }
   .science-section-heading { align-items: flex-start; gap: 15px; flex-direction: column; }
   .science-section-heading h2 { font-size: 22px; }
   .study-time { padding: 0; }
-  .simulator-frame { height: 620px; min-height: 560px; }
   .quiz-section { padding: 20px 14px; }
   .quiz-grid { grid-template-columns: 1fr; }
   .quiz-description { min-height: 0; }
   .study-topic-grid { grid-template-columns: 1fr; }
   .study-topic-card { min-height: 0; }
   .study-topic-card > p:not(.eyebrow) { min-height: 0; }
-  .planet-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .planet-note { padding: 13px; }
   .science-sources { align-items: flex-start; flex-direction: column; }
 }
 
 @media (min-width: 621px) and (max-width: 980px) {
-  .quiz-grid { grid-template-columns: 1fr 1fr; }
   .study-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .planet-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .science-sources { flex-wrap: wrap; justify-content: flex-start; }
 }
