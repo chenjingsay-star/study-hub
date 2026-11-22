@@ -58,6 +58,7 @@ cover/
 
 # Django stuff:
 *.log
+staticfiles/
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
@@ -151,8 +152,10 @@ activemq-data/
 
 # Environments
 .env
+.env.local
 .envrc
 .venv
+.neon
 env/
 venv/
 ENV/
@@ -218,3 +221,4 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+node_modules/
