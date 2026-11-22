@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#f7f7f4">
   <title>Science Study | Study Hub</title>
   <link rel="stylesheet" href="{% static 'learning/site.css' %}">
+  <link rel="stylesheet" href="{% static 'learning/science-ai.css' %}">
 </head>
 <body>
   <main class="page-shell science-shell">
@@ -33,6 +34,7 @@
         <p class="eyebrow">A STUDY GUIDE FOR CURIOUS MINDS</p>
         <h1 id="science-title">Science, in<br><span>more depth.</span></h1>
         <p>Build stronger foundations in chemistry, biology, Earth science, and physics, then put your understanding to the test.</p>
+        <a class="science-hero-cta" href="#science-ai">Meet your science tutor <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-orbit-label" aria-hidden="true"><span class="hero-orbit-dot"></span> LEARN · CONNECT · APPLY</div>
     </section>
@@ -126,6 +128,71 @@
             <li>A strong scientific explanation fits the evidence and can be revised when better evidence appears.</li>
           </ol>
         </article>
+      </div>
+    </section>
+
+    <section class="ai-studio" id="science-ai" aria-labelledby="ai-heading" data-science-ai data-endpoint="{% url 'learning:science_ai' %}">
+      <div class="ai-studio-intro">
+        <div class="ai-orb" aria-hidden="true"><span>✦</span></div>
+        <p class="eyebrow">YOUR PERSONAL STUDY PARTNER</p>
+        <h2 id="ai-heading">Science, with a little help.</h2>
+        <p>Ask a question, get kind feedback on your work, or build a practice quiz around what you’re learning.</p>
+        <div class="ai-feature-list"><span>✦ Clear explanations</span><span>↗ Feedback you can use</span><span>◎ Practice made for you</span></div>
+        <p class="ai-privacy-note">PDF, image, and text uploads are sent to OpenAI for your reply. Study Hub does not save the uploaded file. Remove your name or other personal details first.</p>
+      </div>
+
+      <div class="ai-chat-card">
+        <div class="ai-chat-heading">
+          <div class="ai-avatar" aria-hidden="true">✦</div>
+          <div><strong>Science tutor</strong><span><i></i>{% if science_ai_available %}Ready when you are{% else %}Setup needed{% endif %}</span></div>
+          <span class="ai-model-pill">STUDY HUB AI</span>
+        </div>
+
+        <div class="ai-message-list" role="log" aria-live="polite" aria-relevant="additions text" data-ai-messages>
+          <article class="ai-message ai-message-assistant"><span class="ai-message-label">TUTOR</span><p>Hi! What are you curious about today? I can explain a tricky idea, look over your science work, or make a quiz just for you.</p></article>
+        </div>
+
+        {% if user.is_authenticated %}
+          {% if science_ai_available %}
+            <div class="ai-suggestions" aria-label="Example questions">
+              <button type="button" data-ai-prompt="Why do plants need light for photosynthesis?">🌱 Explain photosynthesis</button>
+              <button type="button" data-ai-prompt="Can you explain density with a simple example?">⚗ Explain density</button>
+              <button type="button" data-ai-prompt="What is the difference between weather and climate?">🌦 Weather vs climate</button>
+            </div>
+          {% else %}
+            <div class="ai-key-notice" role="status"><strong>One setup step left</strong><span>Add <code>OPENAI_API_KEY</code> to your Vercel project environment variables for the online tutor. Keep the key private and server-side.</span></div>
+          {% endif %}
+          <div class="ai-mode-tabs" role="group" aria-label="Science tutor tools">
+            <button type="button" aria-pressed="true" class="ai-mode-tab is-active" data-ai-mode="ask">Ask a question</button>
+            <button type="button" aria-pressed="false" class="ai-mode-tab" data-ai-mode="feedback">Review my work</button>
+            <button type="button" aria-pressed="false" class="ai-mode-tab" data-ai-mode="quiz">Make me a quiz</button>
+          </div>
+          <form class="ai-composer" data-ai-form enctype="multipart/form-data">
+            {% csrf_token %}
+            <label class="ai-control-label" for="ai-topic">What are you studying?</label>
+            <div class="ai-controls-row">
+              <input id="ai-topic" name="topic" type="text" maxlength="80" placeholder="e.g. ecosystems" value="" data-ai-topic>
+              <label class="ai-control-label ai-level-control">Level
+                <select name="level" data-ai-level><option value="foundation">Foundation</option><option value="high school" selected>High school</option><option value="advanced">Advanced</option></select>
+              </label>
+              <label class="ai-control-label ai-count-control" data-ai-count-wrap hidden>Questions
+                <select name="question_count" data-ai-count><option>5</option><option>8</option><option>10</option></select>
+              </label>
+            </div>
+            <label class="ai-control-label" for="ai-message" data-ai-message-label>Your question</label>
+            <textarea id="ai-message" name="message" rows="3" maxlength="2500" placeholder="Tell your tutor what you’re wondering about…" data-ai-input></textarea>
+            <div class="ai-upload-row" data-ai-upload-row hidden>
+              <label class="ai-upload-button" for="ai-paper" data-ai-upload-label><span aria-hidden="true">＋</span> Add a test, paper, or photo</label>
+              <input id="ai-paper" name="paper" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,application/pdf,image/png,image/jpeg,text/plain" data-ai-file>
+              <span data-ai-file-name>No file selected · max 3 MB</span>
+            </div>
+            <div class="ai-submit-row"><p class="ai-limit-note">{% if science_ai_available %}Up to 20 tutor requests each day · replies can take a few seconds{% else %}Tutor replies become available after setup{% endif %}</p><button class="ai-send-button" type="submit" data-ai-submit {% if not science_ai_available %}disabled{% endif %}><span data-ai-submit-label>Ask tutor</span><span aria-hidden="true">↗</span></button></div>
+            <p class="ai-status" aria-live="polite" data-ai-status></p>
+          </form>
+        {% else %}
+          <div class="ai-login-prompt"><p>Sign in to use your personal tutor and keep requests tied to your student account.</p><a class="account-link account-link-primary" href="{% url 'login' %}?next={% url 'learning:science' %}#science-ai">Log in to continue</a></div>
+        {% endif %}
+        <p class="ai-footer-note">AI can make mistakes. Use its feedback as a study aid, and check important work with your teacher.</p>
       </div>
     </section>
 

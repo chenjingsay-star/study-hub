@@ -8,4 +8,5 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('signup/', views.signup, name='signup'),
     path('science/', views.science, name='science'),
+    path('science/ai/', views.science_ai, name='science_ai'),
 ]

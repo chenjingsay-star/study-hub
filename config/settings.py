@@ -52,6 +52,10 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['study-hub-xi-rust.vercel.app']
 
+# Keep the AI API key server-side; never expose it in a template or browser script.
+OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY', '')
+OPENAI_MODEL = os.environ.get('OPENAI_MODEL', 'gpt-4.1-mini')
+
 
 # Application definition
 
