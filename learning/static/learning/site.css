@@ -77,6 +77,12 @@ h1 span { color: #729747; }
 .subject-card { min-height: 247px; padding: 22px 24px 19px; border-radius: 15px; display: flex; flex-direction: column; transition: transform .18s ease, box-shadow .18s ease; }
 a.subject-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px #183b271b; }
 .science-card { background: var(--deep-green); color: #f4f7f1; }
+.maths-card { background: linear-gradient(135deg, #34416f 0%, #20294d 58%, #172038 100%); color: #f5f6ff; }
+.maths-icon { color: #d1d9ff; }
+.maths-label { color: #c4cefa; }
+.maths-card .card-description { color: #d0d5ed; }
+.maths-card .card-footer { color: #c8d2ff; }
+.maths-card .footer-line { background: #ffffff35; }
 .card-topline { display: flex; align-items: center; justify-content: space-between; }
 .subject-icon { width: 33px; height: 33px; display: grid; place-items: center; border: 1px solid #ffffff35; border-radius: 10px; color: var(--green); font-size: 20px; }
 .card-arrow { color: #d8e8cc; font-size: 20px; }
