@@ -8,6 +8,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from django.conf import settings
+from django.db import DatabaseError
 from django.http import FileResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.contrib.auth.forms import UserCreationForm
@@ -24,10 +25,21 @@ def signup(request):
     if request.user.is_authenticated:
         return redirect('learning:home')
 
+    if request.method == 'POST' and os.environ.get('VERCEL') and not settings.DATABASE_URL:
+        return render(request, 'registration/signup.html', {
+            'form': UserCreationForm(),
+            'database_unavailable': True,
+        })
+
     form = UserCreationForm(request.POST or None)
-    if request.method == 'POST' and form.is_valid():
-        form.save()
-        return redirect('login')
+    if request.method == 'POST':
+        if form.is_valid():
+            try:
+                form.save()
+            except DatabaseError:
+                form.add_error(None, 'Study Hub could not reach its sign-up database. Please try again in a moment.')
+            else:
+                return redirect('login')
     return render(request, 'registration/signup.html', {'form': form})
 
 

@@ -16,7 +16,8 @@
       <p class="auth-copy">Make a space for your learning journey.</p>
       <form method="post">
         {% csrf_token %}
-        {{ form.non_field_errors }}
+        {% if database_unavailable %}<div class="form-error" role="alert">Sign-up storage is not connected yet. Add <code>DATABASE_URL</code> in the Vercel project settings, then redeploy.</div>{% endif %}
+        {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
         {% for field in form %}
           <div class="form-field">
             <label for="{{ field.id_for_label }}">{{ field.label }}</label>

@@ -48,7 +48,9 @@ load_env_file(BASE_DIR / '.env')
 SECRET_KEY = 'django-insecure-)p9ls@*-uywo-e@@u^$+wf)j6y37$^_w3pvmak@vr++m9ck@8#'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get(
+    'DEBUG', 'false' if os.environ.get('VERCEL') else 'true'
+).lower() in ('1', 'true', 'yes', 'on')
 
 ALLOWED_HOSTS = ['study-hub-xi-rust.vercel.app']
 
