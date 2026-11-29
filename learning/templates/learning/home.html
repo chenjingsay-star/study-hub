@@ -1,106 +1,19 @@
 {% load static %}
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f4">
-  <title>Study Hub</title>
-  <link rel="stylesheet" href="{% static 'learning/site.css' %}">
-  <link rel="stylesheet" href="{% static 'learning/home.css' %}">
-</head>
-<body>
-  <main class="page-shell home-shell">
-    <header class="site-header">
-      <a class="wordmark" href="{% url 'learning:home' %}" aria-label="Study Hub home">
-        <span class="brand-mark" aria-hidden="true">s</span>
-        <span>study<span class="wordmark-light">hub</span></span>
-      </a>
-      <div class="account-nav">
-        {% if user.is_authenticated %}
-          <span class="header-note">Welcome, <strong>{{ user.username }}</strong></span>
-          <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button class="account-link" type="submit">Log out</button>
-          </form>
-        {% else %}
-          <a class="account-link" href="{% url 'login' %}">Log in</a>
-          <a class="account-link account-link-primary" href="{% url 'learning:signup' %}">Sign up</a>
-        {% endif %}
-      </div>
-    </header>
-
-    <section class="home-intro home-hero" aria-labelledby="welcome-title">
-      <div class="home-hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR SPACE TO LEARN</p>
-        <h1 id="welcome-title">Make room for<br><span>curiosity.</span></h1>
-        <p class="intro-copy">Big ideas begin with one small question. Choose a subject, explore something new, and keep building your knowledge.</p>
-        <div class="home-hero-actions">
-          <a class="home-hero-primary" href="{% url 'learning:science' %}">Start exploring <span aria-hidden="true">↗</span></a>
-          <a class="home-hero-secondary" href="#subjects">Browse subjects <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-study-tags"><span>✦ Learn at your pace</span><span>◎ 200 science questions</span></div>
-      </div>
-      <div class="home-cosmos" aria-hidden="true">
-        <span class="cosmos-orbit cosmos-orbit-one"></span>
-        <span class="cosmos-orbit cosmos-orbit-two"></span>
-        <span class="cosmos-orbit cosmos-orbit-three"></span>
-        <span class="cosmos-star cosmos-star-one">✦</span><span class="cosmos-star cosmos-star-two">✧</span><span class="cosmos-star cosmos-star-three">·</span>
-        <span class="cosmos-planet cosmos-planet-main"><span></span></span>
-        <span class="cosmos-planet cosmos-planet-small"></span>
-        <span class="cosmos-planet cosmos-planet-ring"></span>
-        <div class="cosmos-note"><span class="cosmos-note-icon">✎</span><span><strong>Curiosity looks good on you.</strong><small>Pick a question. See where it leads.</small></span></div>
-        <div class="cosmos-equation">E = mc² <span>IDEAS IN MOTION</span></div>
-      </div>
-    </section>
-
-    <section class="home-progress" aria-labelledby="progress-title" data-progress-dashboard>
-      <div class="progress-copy">
-        <p class="eyebrow">YOUR LEARNING PATH</p>
-        <h2 id="progress-title">A little progress adds up.</h2>
-        <p>Finish a science quiz to see your progress here. Your scores stay saved in this browser.</p>
-        <a class="progress-cta" href="{% url 'learning:science' %}">Continue with science <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="progress-meter-card">
-        <div class="progress-meter-heading"><span>Science quizzes</span><strong data-progress-count>0 of 4</strong></div>
-        <div class="progress-track" role="progressbar" aria-label="Science quizzes completed" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-progress-track><span></span></div>
-        <p data-progress-message>Choose a topic and take your first quiz when you’re ready.</p>
-      </div>
-    </section>
-
-    <section class="subjects" id="subjects" aria-labelledby="subjects-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">PICK UP WHERE YOU LIKE</p>
-          <h2 id="subjects-title">Your subjects</h2>
-        </div>
-        <span class="subject-count">02 SUBJECTS</span>
-      </div>
-
-      <div class="subject-grid">
-        <a class="subject-card science-card" href="{% url 'learning:science' %}">
-          <span class="card-topline"><span class="subject-icon" aria-hidden="true">✳</span><span class="card-arrow" aria-hidden="true">↗</span></span>
-          <span class="card-title">Science</span>
-          <span class="card-description">Explore the world, from tiny atoms to distant stars.</span>
-          <span class="card-footer"><span>START EXPLORING</span><span class="footer-line"></span></span>
-        </a>
-        <div class="subject-card maths-card" aria-label="Maths subject coming soon">
-          <span class="card-topline"><span class="subject-icon maths-icon" aria-hidden="true">∑</span><span class="coming-label maths-label">COMING SOON</span></span>
-          <span class="card-title">Maths</span>
-          <span class="card-description">Work with numbers, patterns, and problem-solving.</span>
-          <span class="card-footer"><span>COMING SOON</span><span class="footer-line"></span></span>
-        </div>
-        <div class="subject-card coming-card" aria-label="More subjects coming soon">
-          <span class="card-topline"><span class="subject-icon muted-icon" aria-hidden="true">＋</span><span class="coming-label">COMING SOON</span></span>
-          <span class="card-title">More subjects</span>
-          <span class="card-description">English and more can find a home here.</span>
-          <span class="card-footer"><span>ROOM TO GROW</span><span class="footer-line"></span></span>
-        </div>
-      </div>
-    </section>
-
-    <footer class="site-footer"><span>STUDY HUB</span><span>Keep wondering. Keep learning.</span></footer>
-  </main>
-  <script src="{% static 'learning/site.js' %}" defer></script>
-</body>
-</html>
+<!doctype html><html lang="en" data-theme="space"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07152c"><title>Vantro XY · Your study space</title><link rel="stylesheet" href="{% static 'learning/site.css' %}"><link rel="stylesheet" href="{% static 'learning/home.css' %}"><link rel="stylesheet" href="{% static 'learning/vantro.css' %}"></head>
+<body data-username="{{ user.username|default:'guest' }}">
+{% include 'learning/sidebar.html' %}
+<main class="page-shell home-shell vantro-main">
+  <header class="site-header"><a class="wordmark" href="{% url 'learning:home' %}"><span class="brand-mark">v</span><span>vantro <span class="wordmark-light">XY</span></span></a><div class="account-nav"><button class="theme-button" type="button" data-theme-toggle>◐ Theme</button>{% if user.is_authenticated %}<span class="header-note">Welcome, <strong>{{ user.username }}</strong></span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="account-link" type="submit">Log out</button></form>{% else %}<a class="account-link" href="{% url 'login' %}">Log in</a><a class="account-link account-link-primary" href="{% url 'learning:signup' %}">Sign up</a>{% endif %}</div></header>
+  <section class="home-intro home-hero" aria-labelledby="welcome-title"><div class="home-hero-copy"><p class="eyebrow"><span class="eyebrow-dot"></span> YOUR SPACE TO LEARN</p><h1 id="welcome-title">{% if user.is_authenticated %}Welcome, <span>{{ user.username }}</span>{% else %}Make room for<br><span>curiosity.</span>{% endif %}</h1><p class="intro-copy">Choose a subject, explore a new idea, and make a little progress every day. Your next big question starts here.</p><div class="home-hero-actions"><a class="home-hero-secondary" href="#subjects">Browse your subjects <span>↓</span></a></div><div class="hero-study-tags"><span>✦ Learn at your pace</span><span>◎ Notes, quizzes & a personal tutor</span></div></div><div class="home-cosmos" aria-hidden="true"><span class="cosmos-orbit cosmos-orbit-one"></span><span class="cosmos-orbit cosmos-orbit-two"></span><span class="cosmos-orbit cosmos-orbit-three"></span><span class="cosmos-star cosmos-star-one">✦</span><span class="cosmos-star cosmos-star-two">✧</span><span class="cosmos-star cosmos-star-three">·</span><span class="cosmos-planet cosmos-planet-main"><span></span></span><span class="cosmos-planet cosmos-planet-small"></span><span class="cosmos-planet cosmos-planet-ring"></span><div class="cosmos-note"><span class="cosmos-note-icon">✎</span><span><strong>Curiosity looks good on you.</strong><small>Pick a question. See where it leads.</small></span></div><div class="cosmos-equation">E = mc² <span>IDEAS IN MOTION</span></div></div></section>
+  <section class="dashboard-row" aria-label="Study streak and coins"><article class="dashboard-stat streak-stat"><span class="stat-icon">🔥</span><div><p class="eyebrow">YOUR STREAK</p><strong data-streak-count>0 days</strong><small data-streak-message>Study today to start your streak.</small></div><button type="button" class="soft-button" data-study-today>Mark today studied</button></article><article class="dashboard-stat coin-stat"><span class="stat-icon">✦</span><div><p class="eyebrow">YOUR COINS</p><strong><span data-coin-count>0</span> coins</strong><small>Earn 1–10 coins from each subject quiz.</small></div><a class="soft-button" href="#shop">Visit the shop</a></article><article class="dashboard-stat progress-stat"><span class="stat-icon">◷</span><div><p class="eyebrow">THIS WEEK</p><strong data-week-count>0 study days</strong><small>Small sessions add up.</small></div></article></section>
+  <section class="subjects" id="subjects" aria-labelledby="subjects-title"><div class="section-heading"><div><p class="eyebrow">PICK UP WHERE YOU LIKE</p><h2 id="subjects-title">Your subjects</h2></div><span class="subject-count">05 SUBJECTS</span></div><div class="subject-grid vantro-subject-grid">{% for subject in subjects %}<a class="subject-card {{ subject.theme }}-card" href="{% url subject.url_name %}"><span class="card-topline"><span class="subject-icon">{{ subject.icon }}</span><span class="card-arrow">↗</span></span><span class="card-title">{{ subject.name }}</span><span class="card-description">{{ subject.intro }}</span><span class="card-footer"><span>OPEN STUDY SPACE</span><span class="footer-line"></span></span></a>{% endfor %}</div></section>
+  <section class="home-tools-grid" aria-label="Study tools">
+    <article class="tool-panel checklist-panel"><div class="tool-heading"><span class="tool-symbol">☑</span><div><p class="eyebrow">PLAN YOUR SESSION</p><h2>Study checklist</h2></div><button type="button" class="pin-button" data-pin-checklist aria-pressed="false" title="Pin checklist">⌖</button></div><p class="tool-copy">Add a small task, pin the checklist, then focus on one thing at a time.</p><form class="task-entry" data-task-form><input maxlength="100" placeholder="e.g. Review algebra notes" aria-label="New study task" data-task-input><button type="submit">Add task</button></form><ul class="task-list" data-task-list></ul><p class="task-status" data-task-status aria-live="polite"></p></article>
+    <article class="tool-panel focus-panel"><div class="tool-heading"><span class="tool-symbol">◷</span><div><p class="eyebrow">FOCUS MODE</p><h2>Focus timer</h2></div></div><p class="tool-copy">Set a calm work session. Your timer keeps running while you explore Vantro.</p><p class="focused-task" data-focused-task>Pick a checklist task to focus on.</p><div class="timer-display" data-timer-display>25:00</div><div class="timer-controls"><label class="sr-only" for="timer-minutes">Minutes</label><input id="timer-minutes" type="number" min="1" max="180" value="25" data-timer-minutes><button type="button" data-timer-start>Start</button><button type="button" class="soft-button" data-timer-reset>Reset</button></div><p class="timer-status" data-timer-status aria-live="polite">Ready when you are.</p></article>
+  </section>
+  <section class="home-tools-grid lower-tools"><article class="tool-panel import-panel"><div class="tool-heading"><span class="tool-symbol">↥</span><div><p class="eyebrow">TURN NOTES INTO A PLAN</p><h2>Import study material</h2></div></div><p class="tool-copy">Upload a test, paper, or notes and get plain-language feedback from the tutor for your chosen subject.</p>{% if user.is_authenticated %}<form class="import-form" data-import-form enctype="multipart/form-data" data-endpoint="{% url 'learning:science_ai' %}">{% csrf_token %}<label>Send it to<select name="subject"><option value="science">Science</option><option value="maths">Maths</option><option value="english">English</option><option value="history">History</option><option value="geography">Geography</option></select></label><label class="import-file">Choose a file<input type="file" name="paper" accept=".pdf,.png,.jpg,.jpeg,.txt,application/pdf,image/png,image/jpeg,text/plain" required></label><button type="submit">Get feedback <span>↗</span></button><p class="import-status" data-import-status aria-live="polite">PDF, JPG, PNG, or TXT · max 3 MB. Files are sent to OpenAI for analysis.</p></form>{% else %}<p class="import-status">Log in to send study material to your personal tutor.</p>{% endif %}</article>
+    <article class="tool-panel shop-panel" id="shop"><div class="tool-heading"><span class="tool-symbol">✦</span><div><p class="eyebrow">A LITTLE TREAT FOR YOUR EFFORT</p><h2>Coin shop</h2></div><strong class="shop-balance"><span data-coin-count>0</span> ✦</strong></div><p class="tool-copy">Earn coins from quiz runs and unlock a fresh look for your study space.</p><div class="shop-items"><button type="button" data-shop-item="nebula" data-price="15"><span class="shop-swatch swatch-nebula"></span><span><strong>Nebula violet</strong><small>15 coins</small></span><span class="shop-buy">Unlock</span></button><button type="button" data-shop-item="aurora" data-price="25"><span class="shop-swatch swatch-aurora"></span><span><strong>Aurora teal</strong><small>25 coins</small></span><span class="shop-buy">Unlock</span></button><button type="button" data-shop-item="moonlight" data-price="35"><span class="shop-swatch swatch-moonlight"></span><span><strong>Moonlight</strong><small>35 coins</small></span><span class="shop-buy">Unlock</span></button></div><p class="shop-status" data-shop-status aria-live="polite"></p></article></section>
+  <footer class="site-footer"><span>VANTRO XY</span><span>Keep wondering. Keep learning.</span></footer>
+</main>
+<div class="ambient-player" aria-label="Ambient study music"><span class="music-icon">♫</span><label class="music-select-label">Now playing<select data-music-track aria-label="Choose ambient track"><option value="orbit">Orbit · soft pads</option><option value="rain">Rain room · gentle tones</option><option value="dawn">Dawn · warm keys</option></select></label><button type="button" data-music-toggle aria-pressed="false">▶ Play</button><label class="volume-label">Volume<input type="range" min="0" max="100" value="22" data-music-volume aria-label="Music volume"></label><span class="music-note" data-music-status>Ambient sound is made in your browser.</span></div>
+<script src="{% static 'learning/site.js' %}" defer></script></body></html>

@@ -10,4 +10,8 @@ urlpatterns = [
     path('science/', views.science, name='science'),
     path('science/solar-system/', views.solar_system, name='solar_system'),
     path('science/ai/', views.science_ai, name='science_ai'),
+    path('maths/', views.subject_detail, {'subject_slug': 'maths'}, name='maths'),
+    path('english/', views.subject_detail, {'subject_slug': 'english'}, name='english'),
+    path('history/', views.subject_detail, {'subject_slug': 'history'}, name='history'),
+    path('geography/', views.subject_detail, {'subject_slug': 'geography'}, name='geography'),
 ]

@@ -1,0 +1,14 @@
+<aside class="app-sidebar" aria-label="Main navigation">
+  <a class="wordmark sidebar-brand" href="{% url 'learning:home' %}"><span class="brand-mark">v</span><span>vantro <span class="wordmark-light">XY</span></span></a>
+  <p class="sidebar-label">STUDY SPACE</p>
+  <nav class="sidebar-links">
+    <a href="{% url 'learning:home' %}"><span>⌂</span> Home</a>
+    <a href="{% url 'learning:science' %}"><span>✳</span> Science</a>
+    <a href="{% url 'learning:maths' %}"><span>∑</span> Maths</a>
+    <a href="{% url 'learning:english' %}"><span>¶</span> English</a>
+    <a href="{% url 'learning:history' %}"><span>⌛</span> History</a>
+    <a href="{% url 'learning:geography' %}"><span>◎</span> Geography</a>
+  </nav>
+  <a class="sidebar-shop" href="{% url 'learning:home' %}#shop"><span>✦</span> Coin shop</a>
+  <div class="sidebar-bottom"><span class="sidebar-avatar">{{ user.username|slice:":1"|upper|default:"V" }}</span><span>{% if user.is_authenticated %}{{ user.username }}{% else %}Student{% endif %}<small>Your study space</small></span></div>
+</aside>

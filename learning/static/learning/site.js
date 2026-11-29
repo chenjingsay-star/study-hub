@@ -249,7 +249,8 @@
       payload.set('action', mode);
       payload.set('message', message);
       payload.set('history', JSON.stringify(history.slice(-8)));
-      payload.set('topic', topic || 'science');
+      payload.set('topic', topic || aiRoot.dataset.subject || 'science');
+      payload.set('subject', aiRoot.dataset.subject || 'science');
       history.push({ role: 'user', content: userText });
       submit.disabled = true;
       status.textContent = 'Working on it…';
@@ -287,5 +288,183 @@
         input.focus();
       }
     });
+  }
+})();
+
+(() => {
+  const page = document.documentElement;
+  const username = document.body.dataset.username || 'guest';
+  const key = `vantroXY.profile.v1.${username}`;
+  const dateKey = () => new Date().toLocaleDateString('en-CA');
+  const read = () => {
+    try { const value = JSON.parse(localStorage.getItem(key) || '{}'); return value && typeof value === 'object' ? value : {}; }
+    catch { return {}; }
+  };
+  let profile = read();
+  const save = () => { try { localStorage.setItem(key, JSON.stringify(profile)); } catch {} };
+  const owned = new Set(profile.owned || []);
+  const quizRuns = new Set(profile.quizRuns || []);
+
+  function markStudy() {
+    const today = dateKey();
+    const studied = new Set(profile.studiedDays || []);
+    studied.add(today);
+    profile.studiedDays = [...studied].sort().slice(-365);
+    const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayKey = yesterday.toLocaleDateString('en-CA');
+    profile.streak = profile.lastStudyDay === yesterdayKey ? (profile.streak || 0) + (profile.lastStudyDay === today ? 0 : 1) : (profile.lastStudyDay === today ? (profile.streak || 1) : 1);
+    profile.lastStudyDay = today;
+    save(); renderDashboard();
+  }
+  function renderDashboard() {
+    const today = dateKey();
+    const studied = profile.studiedDays || [];
+    document.querySelectorAll('[data-streak-count]').forEach((el) => el.textContent = `${profile.streak || 0} ${(profile.streak || 0) === 1 ? 'day' : 'days'}`);
+    document.querySelectorAll('[data-streak-message]').forEach((el) => el.textContent = profile.lastStudyDay === today ? 'You showed up today. Nice work.' : 'Study today to keep your streak going.');
+    document.querySelectorAll('[data-week-count]').forEach((el) => el.textContent = `${studied.filter((day) => day >= new Date(Date.now() - 6 * 86400000).toLocaleDateString('en-CA')).length} study days`);
+    document.querySelectorAll('[data-coin-count]').forEach((el) => el.textContent = String(profile.coins || 0));
+    document.querySelectorAll('[data-shop-item]').forEach((button) => {
+      const item = button.dataset.shopItem;
+      const isOwned = owned.has(item);
+      button.querySelector('.shop-buy').textContent = isOwned ? (page.dataset.theme === item ? 'Active' : 'Apply') : 'Unlock';
+    });
+  }
+  function rewardQuiz(card) {
+    const score = card.querySelector('[data-coin-score]');
+    const scoreHeading = card.querySelector('.quiz-score strong');
+    if (!score && !scoreHeading) return;
+    const id = card.dataset.quizId;
+    if (!id || quizRuns.has(id)) return;
+    const values = score ? [Number(score.dataset.coinScore), Number(score.dataset.coinTotal)] : (scoreHeading.textContent.match(/(\d+)\s*\/\s*(\d+)/) || []).slice(1).map(Number);
+    const [earned, total] = values;
+    if (!Number.isFinite(earned) || !Number.isFinite(total) || !total) return;
+    const coins = Math.max(1, Math.min(10, Math.ceil(earned / total * 10)));
+    quizRuns.add(id);
+    profile.quizRuns = [...quizRuns];
+    profile.coins = (profile.coins || 0) + coins;
+    profile.lastReward = { id, coins, date: new Date().toISOString() };
+    save(); markStudy();
+    const resultText = score?.parentElement.querySelector('span:not([data-coin-score])') || scoreHeading?.parentElement.querySelector('span');
+    if (resultText) resultText.textContent += ` You earned ${coins} coins!`;
+  }
+  document.querySelectorAll('[data-quiz-id]').forEach(rewardQuiz);
+  document.querySelector('[data-study-today]')?.addEventListener('click', markStudy);
+  renderDashboard();
+
+  const themes = ['space', 'nebula', 'aurora', 'moonlight'];
+  const purchasedTheme = profile.activeTheme;
+  page.dataset.theme = purchasedTheme && (purchasedTheme === 'space' || owned.has(purchasedTheme)) ? purchasedTheme : 'space';
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const availableThemes = themes.filter((theme) => theme === 'space' || owned.has(theme));
+    const index = availableThemes.indexOf(page.dataset.theme || 'space');
+    page.dataset.theme = availableThemes[(index + 1) % availableThemes.length];
+    profile.activeTheme = page.dataset.theme; save(); renderDashboard();
+  });
+  document.querySelectorAll('[data-shop-item]').forEach((button) => button.addEventListener('click', () => {
+    const name = button.dataset.shopItem;
+    const status = document.querySelector('[data-shop-status]');
+    if (!owned.has(name)) {
+      const price = Number(button.dataset.price);
+      if ((profile.coins || 0) < price) { status.textContent = `You need ${price} coins to unlock this theme.`; return; }
+      profile.coins -= price; owned.add(name); profile.owned = [...owned];
+    }
+    profile.activeTheme = name; page.dataset.theme = name; save(); renderDashboard();
+    if (status) status.textContent = `Theme applied: ${button.querySelector('strong').textContent}.`;
+  }));
+
+  const checklistKey = `${key}.tasks`;
+  const taskForm = document.querySelector('[data-task-form]');
+  const taskList = document.querySelector('[data-task-list]');
+  let tasks = [];
+  try { tasks = JSON.parse(localStorage.getItem(checklistKey) || '[]'); if (!Array.isArray(tasks)) tasks = []; } catch { tasks = []; }
+  const storeTasks = () => { try { localStorage.setItem(checklistKey, JSON.stringify(tasks)); } catch {} };
+  function paintTasks() {
+    if (!taskList) return;
+    taskList.replaceChildren();
+    tasks.forEach((task, index) => {
+      const li = document.createElement('li');
+      const check = document.createElement('input'); check.type = 'checkbox'; check.checked = Boolean(task.done); check.setAttribute('aria-label', `Mark ${task.text} complete`);
+      check.addEventListener('change', () => { task.done = check.checked; storeTasks(); paintTasks(); if (check.checked) markStudy(); });
+      const text = document.createElement('span'); text.textContent = task.text; if (task.done) text.className = 'task-done';
+      const focus = document.createElement('button'); focus.type='button'; focus.textContent=profile.focusTask===task.text?'Focused':'Focus'; focus.setAttribute('aria-label',`Focus on ${task.text}`); focus.addEventListener('click',()=>{profile.focusTask=task.text;save();document.querySelector('[data-focused-task]').textContent=`Now focusing on: ${task.text}`;paintTasks();});
+      const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', `Remove ${task.text}`); remove.addEventListener('click', () => { tasks.splice(index, 1); storeTasks(); paintTasks(); });
+      li.append(check, text, focus, remove); taskList.append(li);
+    });
+  }
+  paintTasks();
+  taskForm?.addEventListener('submit', (event) => {
+    event.preventDefault(); const input = taskForm.querySelector('[data-task-input]'); const value = input.value.trim();
+    if (!value) return; tasks.push({ text:value, done:false }); tasks = tasks.slice(-30); storeTasks(); paintTasks(); input.value = ''; document.querySelector('[data-task-status]').textContent = 'Task added to this browser.';
+  });
+  const pinKey = `${key}.pinned`;
+  const pin = document.querySelector('[data-pin-checklist]');
+  if (pin) { const pinned=localStorage.getItem(pinKey)==='true'; pin.setAttribute('aria-pressed',String(pinned)); pin.closest('.tool-panel')?.classList.toggle('is-pinned',pinned); pin.addEventListener('click', () => { const value = pin.getAttribute('aria-pressed') !== 'true'; pin.setAttribute('aria-pressed', String(value)); localStorage.setItem(pinKey, String(value)); pin.closest('.tool-panel')?.classList.toggle('is-pinned',value); document.querySelector('[data-task-status]').textContent = value ? 'Checklist pinned for this browser.' : 'Checklist unpinned.'; }); }
+  const focusedTask=document.querySelector('[data-focused-task]'); if(focusedTask&&profile.focusTask) focusedTask.textContent=`Now focusing on: ${profile.focusTask}`;
+
+  const timerDisplay = document.querySelector('[data-timer-display]');
+  if (timerDisplay) {
+    let remaining = 25 * 60; let timerId = null;
+    const minutesInput = document.querySelector('[data-timer-minutes]'); const status = document.querySelector('[data-timer-status]');
+    const draw = () => { timerDisplay.textContent = `${String(Math.floor(remaining / 60)).padStart(2,'0')}:${String(remaining % 60).padStart(2,'0')}`; };
+    document.querySelector('[data-timer-start]')?.addEventListener('click', (event) => {
+      if (timerId) { clearInterval(timerId); timerId = null; event.currentTarget.textContent = 'Resume'; status.textContent = 'Paused.'; return; }
+      if (remaining <= 0) { remaining = Math.max(1, Number(minutesInput.value) || 25) * 60; }
+      event.currentTarget.textContent = 'Pause'; status.textContent = 'Focus time is running.';
+      const startButton = event.currentTarget;
+      timerId = setInterval(() => { remaining -= 1; draw(); if (remaining <= 0) { clearInterval(timerId); timerId = null; startButton.textContent = 'Start'; status.textContent = 'Session complete. Take a short break.'; markStudy(); } }, 1000);
+    });
+    document.querySelector('[data-timer-reset]')?.addEventListener('click', () => { clearInterval(timerId); timerId = null; remaining = Math.max(1, Math.min(180, Number(minutesInput.value) || 25)) * 60; draw(); document.querySelector('[data-timer-start]').textContent = 'Start'; status.textContent = 'Timer reset.'; });
+    minutesInput?.addEventListener('change', () => { if (!timerId) { remaining = Math.max(1, Math.min(180, Number(minutesInput.value) || 25)) * 60; draw(); } }); draw();
+  }
+
+  const importForm = document.querySelector('[data-import-form]');
+  importForm?.addEventListener('submit', async (event) => {
+    event.preventDefault(); const status = importForm.querySelector('[data-import-status]'); const file = importForm.querySelector('[type=file]').files[0];
+    if (!file) return; status.textContent = 'Sending your material to the tutor…';
+    const subject = importForm.querySelector('[name=subject]').value; const body = new FormData(importForm); body.set('action','feedback'); body.set('subject',subject); body.set('topic',subject); body.set('message','Explain this material in language I can understand, identify the key ideas, and suggest a short study plan.');
+    try {
+      const response = await fetch(importForm.dataset.endpoint,{method:'POST',body,credentials:'same-origin'}); const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Could not review that file.');
+      sessionStorage.setItem('vantroXY.importedTutorReply',JSON.stringify({subject,answer:result.answer}));
+      markStudy(); window.location.href = `/${subject}/#subject-tutor`;
+    } catch (error) { status.textContent = error.message; }
+  });
+
+  // A gentle three-voice ambient pad, synthesized locally after the student presses Play.
+  const musicButton = document.querySelector('[data-music-toggle]');
+  if (musicButton) {
+    let audioContext = null; let master = null; let oscillators = []; let lfo = null; let playing = false; let progressionTimer = null; let chordStep = 0;
+    const volume = document.querySelector('[data-music-volume]'); const track = document.querySelector('[data-music-track]');
+    const chords = {
+      orbit:[[130.81,164.81,196,261.63],[110,146.83,174.61,220],[123.47,155.56,185,246.94],[98,130.81,164.81,196]],
+      rain:[[110,146.83,174.61,220],[98,130.81,164.81,196],[116.54,146.83,174.61,233.08],[87.31,110,130.81,174.61]],
+      dawn:[[146.83,185,220,293.66],[130.81,164.81,196,261.63],[110,146.83,174.61,220],[123.47,155.56,185,246.94]],
+    };
+    function stopSound() { clearInterval(progressionTimer); progressionTimer=null; oscillators.forEach((osc) => { try { osc.stop(); osc.disconnect(); } catch {} }); oscillators=[]; if (lfo) { try { lfo.stop(); lfo.disconnect(); } catch {} lfo=null; } if(master) { master.disconnect(); master=null; } }
+    function startSound() {
+      audioContext ||= new (window.AudioContext || window.webkitAudioContext)(); audioContext.resume();
+      master = audioContext.createGain(); master.gain.value = Number(volume.value)/100 * .22; master.connect(audioContext.destination);
+      const progression = chords[track.value] || chords.orbit; chordStep=0;
+      progression[0].forEach((frequency,index) => { const osc=audioContext.createOscillator(); const gain=audioContext.createGain(); const filter=audioContext.createBiquadFilter(); osc.type=index===0?'sine':'triangle'; osc.frequency.value=frequency; filter.type='lowpass'; filter.frequency.value=700; gain.gain.value=index===0?.5:.16; osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start();oscillators.push(osc); });
+      lfo=audioContext.createOscillator(); const wobble=audioContext.createGain(); lfo.frequency.value=.08;wobble.gain.value=5;lfo.connect(wobble);wobble.connect(oscillators[0].frequency);lfo.start();
+      progressionTimer=setInterval(() => { chordStep=(chordStep+1)%progression.length; progression[chordStep].forEach((frequency,index)=>oscillators[index].frequency.setTargetAtTime(frequency,audioContext.currentTime,2.5)); },9000);
+    }
+    musicButton.addEventListener('click', () => { playing=!playing; if (playing) startSound(); else stopSound(); musicButton.textContent=playing?'Ⅱ Pause':'▶ Play'; musicButton.setAttribute('aria-pressed',String(playing)); });
+    volume.addEventListener('input', () => { if(master) master.gain.setTargetAtTime(Number(volume.value)/100*.22,audioContext.currentTime,.08); });
+    track.addEventListener('change', () => { if(playing) { stopSound(); startSound(); } });
+    window.addEventListener('pagehide', stopSound);
+  }
+
+  const pending = sessionStorage.getItem('vantroXY.importedTutorReply');
+  const aiRoot = document.querySelector('[data-science-ai]');
+  if (pending && aiRoot) {
+    try {
+      const reply = JSON.parse(pending);
+      if (reply.subject === (aiRoot.dataset.subject || 'science')) {
+        const transcript = aiRoot.querySelector('[data-ai-messages]'); const bubble = document.createElement('article'); bubble.className='ai-message ai-message-assistant';
+        const label=document.createElement('span');label.className='ai-message-label';label.textContent='TUTOR';const p=document.createElement('p');p.textContent=reply.answer;bubble.append(label,p);transcript.append(bubble);transcript.scrollTop=transcript.scrollHeight;
+        sessionStorage.removeItem('vantroXY.importedTutorReply');
+      }
+    } catch { sessionStorage.removeItem('vantroXY.importedTutorReply'); }
   }
 })();
