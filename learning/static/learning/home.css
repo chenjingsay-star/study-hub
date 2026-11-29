@@ -1,0 +1,76 @@
+.home-shell { position: relative; }
+.home-hero { width: 100%; max-width: none; min-height: 365px; margin: 38px 0 42px; padding: 42px 52px; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(290px, .92fr); align-items: center; gap: 12px; overflow: hidden; position: relative; border: 1px solid #2e4a40; border-radius: 23px; background: radial-gradient(ellipse at 78% 23%, #2e5652 0, transparent 31%), radial-gradient(ellipse at 8% 100%, #253f36 0, transparent 42%), linear-gradient(116deg, #14271f, #203c32 59%, #1b3037); box-shadow: 0 20px 45px #19332816; color: #fff; }
+.home-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent 45%, #14271f14 100%); }
+.home-hero-copy { position: relative; z-index: 2; }
+.home-hero .eyebrow { color: #c7d8c8; }
+.home-hero .eyebrow-dot { background: #c6e78f; box-shadow: 0 0 0 4px #c6e78f25; }
+.home-hero h1 { margin: 20px 0 14px; color: #f7f8f4; font-size: clamp(46px, 5.6vw, 66px); line-height: 1.01; letter-spacing: -3.8px; }
+.home-hero h1 span { color: #c8ed95; }
+.home-hero .intro-copy { max-width: 410px; color: #d0dcd3; font-size: 13px; line-height: 1.75; }
+.home-hero-actions { margin-top: 22px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+.home-hero-primary { min-height: 42px; padding: 0 15px; display: inline-flex; align-items: center; justify-content: center; gap: 18px; border: 1px solid #c8ed95; border-radius: 10px; background: #c8ed95; color: #20362a; font-size: 11px; font-weight: 700; box-shadow: 0 5px 15px #071a102e; transition: transform .16s ease, background .16s ease; }
+.home-hero-primary:hover { transform: translateY(-2px); background: #d6f5ad; }
+.home-hero-secondary { padding: 9px 2px; color: #e0e9df; font-size: 10px; font-weight: 600; }
+.home-hero-secondary:hover { color: #d1f3a8; }
+.home-hero-primary:focus-visible, .home-hero-secondary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 7px; }
+.hero-study-tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 15px; color: #afc4b4; font-size: 9px; font-weight: 600; }
+.home-cosmos { min-width: 0; height: 286px; position: relative; z-index: 1; }
+.home-cosmos::before { content: ''; position: absolute; inset: 4% 0; opacity: .65; background-image: radial-gradient(circle, #eaf5df 0 1px, transparent 1.5px), radial-gradient(circle, #a9d8ce 0 1px, transparent 1.5px); background-position: 15px 20px, 55px 65px; background-size: 82px 74px, 117px 103px; mask-image: radial-gradient(ellipse, #000 0, transparent 73%); }
+.cosmos-orbit { position: absolute; top: 50%; left: 51%; border: 1px solid #cfe2d135; border-radius: 50%; transform: translate(-50%, -50%); }
+.cosmos-orbit-one { width: 235px; height: 142px; transform: translate(-50%, -50%) rotate(-25deg); }
+.cosmos-orbit-two { width: 294px; height: 185px; transform: translate(-50%, -50%) rotate(30deg); border-color: #cfe2d126; }
+.cosmos-orbit-three { width: 330px; height: 220px; transform: translate(-50%, -50%) rotate(66deg); border-color: #cfe2d11b; }
+.cosmos-planet { position: absolute; display: block; border-radius: 50%; }
+.cosmos-planet-main { width: 93px; height: 93px; left: calc(51% - 46px); top: calc(43% - 46px); overflow: hidden; background: radial-gradient(circle at 34% 26%, #b3e0c2 0 5%, #69a58e 20%, #377169 53%, #213e52 100%); box-shadow: inset -11px -8px 18px #091c2f8c, 0 0 31px #78c9a741; animation: cosmos-float 6s ease-in-out infinite; }
+.cosmos-planet-main::before, .cosmos-planet-main::after { content: ''; position: absolute; border-radius: 50%; background: #b4d8a137; transform: rotate(-25deg); }
+.cosmos-planet-main::before { width: 30px; height: 11px; left: 16px; top: 26px; }
+.cosmos-planet-main::after { width: 18px; height: 8px; right: 15px; bottom: 24px; }
+.cosmos-planet-main > span { width: 50px; height: 17px; position: absolute; top: 31px; left: 22px; border-top: 2px solid #d1e9be82; border-radius: 50%; transform: rotate(-25deg); }
+.cosmos-planet-small { width: 19px; height: 19px; top: 27%; right: 17%; background: radial-gradient(circle at 30% 25%, #ffdda2, #cb8458 66%, #704d55); box-shadow: 0 0 16px #ffc47b54; }
+.cosmos-planet-ring { width: 35px; height: 35px; left: 13%; bottom: 25%; background: radial-gradient(circle at 32% 28%, #f7d899, #d59967 63%, #75536a); box-shadow: inset -5px -4px 8px #1d233c7c; }
+.cosmos-planet-ring::after { content: ''; width: 52px; height: 16px; position: absolute; top: 9px; left: -9px; border: 2px solid #e8d2a9bd; border-radius: 50%; transform: rotate(-18deg); }
+.cosmos-star { position: absolute; color: #d5edac; text-shadow: 0 0 12px #d5edac88; }
+.cosmos-star-one { top: 16%; left: 25%; font-size: 14px; }
+.cosmos-star-two { right: 13%; bottom: 21%; color: #d4e9ed; font-size: 19px; }
+.cosmos-star-three { top: 65%; right: 26%; color: #f5cf9a; font-size: 30px; }
+.cosmos-note { position: absolute; right: -5px; bottom: 4px; padding: 10px 12px; display: flex; align-items: center; gap: 9px; border: 1px solid #ffffff2e; border-radius: 11px; background: #172c2bd9; box-shadow: 0 9px 23px #09181348; backdrop-filter: blur(9px); }
+.cosmos-note-icon { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; background: #c8ed9522; color: #c8ed95; font-size: 17px; }
+.cosmos-note > span:last-child { display: grid; gap: 3px; }
+.cosmos-note strong { color: #f2f6ec; font-size: 8px; }
+.cosmos-note small { color: #b8c8be; font-size: 7px; }
+.cosmos-equation { position: absolute; top: 4px; right: 3px; display: grid; gap: 3px; color: #e4d7ad; font: 600 12px 'Manrope', sans-serif; letter-spacing: .3px; }
+.cosmos-equation span { color: #adc3b4; font: 700 6px 'DM Sans', sans-serif; letter-spacing: 1.1px; }
+.home-hero + .home-progress { margin: 0 0 48px; }
+.home-progress { box-shadow: 0 8px 25px #203b2f08; }
+.subjects .section-heading h2 { font-size: 26px; }
+.subject-card { position: relative; overflow: hidden; }
+.subject-card::after { content: ''; width: 135px; height: 135px; position: absolute; right: -48px; bottom: -71px; border: 1px solid currentColor; border-radius: 50%; opacity: .12; pointer-events: none; }
+.science-card::after { box-shadow: 0 0 0 15px #ffffff08, 0 0 0 31px #ffffff06; }
+.maths-card::after { box-shadow: 0 0 0 15px #ffffff09, 0 0 0 31px #ffffff06; }
+@keyframes cosmos-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .cosmos-planet-main { animation: none; } }
+@media (max-width: 760px) {
+  .home-hero { min-height: 0; padding: 38px 35px 24px; grid-template-columns: 1fr; gap: 5px; }
+  .home-hero-copy { max-width: 560px; }
+  .home-cosmos { width: min(100%, 390px); height: 220px; justify-self: center; }
+  .cosmos-note { right: 0; bottom: 0; }
+  .home-hero + .home-progress { margin-top: 0; }
+}
+@media (max-width: 620px) {
+  .home-hero { margin: 22px 0 30px; padding: 29px 22px 18px; border-radius: 18px; }
+  .home-hero h1 { margin: 16px 0 11px; font-size: clamp(43px, 12vw, 56px); letter-spacing: -2.8px; }
+  .home-hero .intro-copy { max-width: 360px; font-size: 12px; }
+  .home-hero-actions { margin-top: 17px; gap: 8px 14px; }
+  .home-hero-primary { min-height: 40px; }
+  .hero-study-tags { margin-top: 16px; gap: 7px 11px; font-size: 8px; }
+  .home-cosmos { height: 188px; }
+  .cosmos-orbit-one { width: 205px; height: 123px; }
+  .cosmos-orbit-two { width: 252px; height: 160px; }
+  .cosmos-orbit-three { width: 282px; height: 192px; }
+  .cosmos-planet-main { width: 78px; height: 78px; left: calc(51% - 39px); top: calc(43% - 39px); }
+  .cosmos-planet-main > span { top: 27px; left: 18px; width: 42px; }
+  .cosmos-note { padding: 7px 9px; }
+  .cosmos-note-icon { width: 25px; height: 25px; }
+  .cosmos-equation { top: 0; right: 0; font-size: 10px; }
+  .subjects .section-heading h2 { font-size: 23px; }
+}

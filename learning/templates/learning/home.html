@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#f7f7f4">
   <title>Study Hub</title>
   <link rel="stylesheet" href="{% static 'learning/site.css' %}">
+  <link rel="stylesheet" href="{% static 'learning/home.css' %}">
 </head>
 <body>
   <main class="page-shell home-shell">
@@ -29,10 +30,28 @@
       </div>
     </header>
 
-    <section class="home-intro" aria-labelledby="welcome-title">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR SPACE TO LEARN</p>
-      <h1 id="welcome-title">Make room for<br><span>curiosity.</span></h1>
-      <p class="intro-copy">Choose a subject and take the next small step. Your learning journey starts here.</p>
+    <section class="home-intro home-hero" aria-labelledby="welcome-title">
+      <div class="home-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR SPACE TO LEARN</p>
+        <h1 id="welcome-title">Make room for<br><span>curiosity.</span></h1>
+        <p class="intro-copy">Big ideas begin with one small question. Choose a subject, explore something new, and keep building your knowledge.</p>
+        <div class="home-hero-actions">
+          <a class="home-hero-primary" href="{% url 'learning:science' %}">Start exploring <span aria-hidden="true">↗</span></a>
+          <a class="home-hero-secondary" href="#subjects">Browse subjects <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-study-tags"><span>✦ Learn at your pace</span><span>◎ 200 science questions</span></div>
+      </div>
+      <div class="home-cosmos" aria-hidden="true">
+        <span class="cosmos-orbit cosmos-orbit-one"></span>
+        <span class="cosmos-orbit cosmos-orbit-two"></span>
+        <span class="cosmos-orbit cosmos-orbit-three"></span>
+        <span class="cosmos-star cosmos-star-one">✦</span><span class="cosmos-star cosmos-star-two">✧</span><span class="cosmos-star cosmos-star-three">·</span>
+        <span class="cosmos-planet cosmos-planet-main"><span></span></span>
+        <span class="cosmos-planet cosmos-planet-small"></span>
+        <span class="cosmos-planet cosmos-planet-ring"></span>
+        <div class="cosmos-note"><span class="cosmos-note-icon">✎</span><span><strong>Curiosity looks good on you.</strong><small>Pick a question. See where it leads.</small></span></div>
+        <div class="cosmos-equation">E = mc² <span>IDEAS IN MOTION</span></div>
+      </div>
     </section>
 
     <section class="home-progress" aria-labelledby="progress-title" data-progress-dashboard>
@@ -49,7 +68,7 @@
       </div>
     </section>
 
-    <section class="subjects" aria-labelledby="subjects-title">
+    <section class="subjects" id="subjects" aria-labelledby="subjects-title">
       <div class="section-heading">
         <div>
           <p class="eyebrow">PICK UP WHERE YOU LIKE</p>
