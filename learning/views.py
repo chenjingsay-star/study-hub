@@ -12,11 +12,13 @@ from django.db import DatabaseError
 from django.http import FileResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 
 from .quizzes import QUIZZES
 from .subjects import SUBJECTS
 from .subject_quizzes import SUBJECT_QUIZZES
+from .models import LeaderboardProfile, QuizProgress
 
 
 def home(request):
@@ -28,6 +30,68 @@ def home(request):
 
 def django_guide(request):
     return render(request, 'learning/django_guide.html')
+
+
+def _record_leaderboard_progress(request, quiz_key, score, total):
+    """Keep the best quiz result only for students who joined the board."""
+    if not request.user.is_authenticated:
+        return
+    try:
+        profile = LeaderboardProfile.objects.filter(user=request.user, is_opted_in=True).first()
+        if profile is None:
+            return
+        progress, created = QuizProgress.objects.get_or_create(
+            profile=profile,
+            quiz_key=quiz_key,
+            defaults={'best_score': score, 'question_count': total},
+        )
+        if not created and (progress.question_count != total or score > progress.best_score):
+            progress.best_score = max(score, progress.best_score if progress.question_count == total else 0)
+            progress.question_count = total
+            progress.save(update_fields=('best_score', 'question_count', 'updated_at'))
+    except DatabaseError:
+        # A missing deployment migration must not stop the quiz from working.
+        return
+
+
+@login_required
+def leaderboard(request):
+    profile = None
+    entries = []
+    database_unavailable = False
+    try:
+        profile = LeaderboardProfile.objects.filter(user=request.user).first()
+        if request.method == 'POST':
+            action = request.POST.get('action')
+            if action == 'join':
+                profile, _ = LeaderboardProfile.objects.get_or_create(user=request.user)
+                profile.is_opted_in = True
+                profile.save(update_fields=('is_opted_in',))
+            elif action == 'leave' and profile:
+                profile.is_opted_in = False
+                profile.save(update_fields=('is_opted_in',))
+            return redirect('learning:leaderboard')
+
+        profiles = LeaderboardProfile.objects.filter(is_opted_in=True).select_related('user').prefetch_related('quiz_progress')[:100]
+        for item in profiles:
+            results = list(item.quiz_progress.all())
+            score_sum = sum(result.best_score for result in results)
+            question_sum = sum(result.question_count for result in results)
+            entries.append({
+                'username': item.user.get_username(),
+                'quizzes_completed': len(results),
+                'average_percent': round(score_sum * 100 / question_sum) if question_sum else 0,
+                'last_studied': max((result.updated_at for result in results), default=None),
+            })
+        entries.sort(key=lambda item: (-item['quizzes_completed'], -item['average_percent'], item['username'].casefold()))
+    except DatabaseError:
+        database_unavailable = True
+
+    return render(request, 'learning/leaderboard.html', {
+        'profile': profile,
+        'entries': entries,
+        'database_unavailable': database_unavailable,
+    })
 
 
 def subject_detail(request, subject_slug):
@@ -46,6 +110,7 @@ def subject_detail(request, subject_slug):
                 question['correct_choice'] = question['choices'][question['answer']]
                 score += question['is_correct']
             quiz['result'] = {'score': score, 'total': len(quiz['questions'])}
+            _record_leaderboard_progress(request, quiz['id'], score, len(quiz['questions']))
     return render(request, 'learning/subject_detail.html', {
         'subject': subject, 'subject_slug': subject_slug, 'quizzes': quizzes,
         'science_ai_available': bool(settings.OPENAI_API_KEY),
@@ -88,6 +153,7 @@ def science(request):
                 if question['is_correct']:
                     score += 1
             quiz['result'] = {'score': score, 'total': len(quiz['questions'])}
+            _record_leaderboard_progress(request, quiz['id'], score, len(quiz['questions']))
 
     return render(request, 'learning/science.html', {
         'quizzes': quizzes,

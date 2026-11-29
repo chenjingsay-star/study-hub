@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html><html lang="en" data-theme="space"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07152c"><title>Leaderboard | Vantro XY</title><link rel="stylesheet" href="{% static 'learning/site.css' %}"><link rel="stylesheet" href="{% static 'learning/vantro.css' %}"></head>
+<body data-username="{{ user.username }}">
+  {% include 'learning/sidebar.html' %}
+  <main class="page-shell science-shell vantro-main leaderboard-page">
+    <header class="site-header"><a class="wordmark" href="{% url 'learning:home' %}"><span class="brand-mark">v</span><span>vantro <span class="wordmark-light">XY</span></span></a><div class="account-nav"><button class="theme-button" type="button" data-theme-toggle>◐ Theme</button><span class="header-note">Welcome, <strong>{{ user.username }}</strong></span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="account-link" type="submit">Log out</button></form></div></header>
+    <a class="back-link" href="{% url 'learning:home' %}">← Back to your study space</a>
+    <section class="leaderboard-hero"><span class="leaderboard-trophy" aria-hidden="true">🏆</span><p class="eyebrow">LEARN TOGETHER</p><h1>Leaderboard</h1><p>Celebrate steady progress and encourage each other. This board includes only students who choose to join.</p></section>
+    {% if database_unavailable %}
+      <section class="leaderboard-join-card leaderboard-setup" role="status"><div><p class="eyebrow">DATABASE SETUP NEEDED</p><h2>Progress sharing is not ready yet</h2><p>The leaderboard database migration must be applied before students can join. Your quizzes and other study tools still work.</p></div></section>
+    {% else %}
+      <section class="leaderboard-join-card">
+        {% if profile and profile.is_opted_in %}
+          <div class="join-copy"><p class="eyebrow">YOU’RE ON THE BOARD</p><h2>Your best quiz results are being shared.</h2><p>Other signed-in students can see your username, number of completed quizzes, average score, and latest study date. Only your best result for each quiz counts. Leaving hides your row; saved results stay private and return if you rejoin.</p></div>
+          <form method="post">{% csrf_token %}<button class="leaderboard-leave-button" type="submit" name="action" value="leave">Leave leaderboard</button></form>
+        {% else %}
+          <div class="join-copy"><p class="eyebrow">OPTIONAL · YOU CHOOSE</p><h2>Join the friendly competition</h2><p>When you join, your username and quiz progress will appear to other signed-in students. We do not show who is currently online. Only quizzes you complete after joining are counted.</p></div>
+          <form method="post">{% csrf_token %}<button class="leaderboard-join-button" type="submit" name="action" value="join">Join leaderboard <span>↗</span></button></form>
+        {% endif %}
+      </section>
+      <section class="leaderboard-table-card" aria-labelledby="rankings-title"><div class="leaderboard-table-heading"><div><p class="eyebrow">STUDENTS WHO OPTED IN</p><h2 id="rankings-title">Study progress</h2></div><span class="participant-count">{{ entries|length }} PARTICIPANTS</span></div>
+        {% if entries %}<div class="leaderboard-table-wrap"><table class="leaderboard-table"><thead><tr><th scope="col">RANK</th><th scope="col">STUDENT</th><th scope="col">QUIZZES</th><th scope="col">AVERAGE</th><th scope="col">LAST STUDIED</th></tr></thead><tbody>{% for entry in entries %}<tr{% if entry.username == user.username %} class="current-student-row"{% endif %}><td><span class="rank-number">{{ forloop.counter|stringformat:"02d" }}</span></td><th scope="row">{{ entry.username }}{% if entry.username == user.username %}<span class="you-label">YOU</span>{% endif %}</th><td>{{ entry.quizzes_completed }}</td><td><span class="accuracy-pill">{{ entry.average_percent }}%</span></td><td>{% if entry.last_studied %}{{ entry.last_studied|date:"j M Y" }}{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="leaderboard-empty"><span aria-hidden="true">✦</span><h3>Be the first to join</h3><p>Opt in above, then complete a quiz. Your progress will appear here for other signed-in students.</p></div>{% endif %}
+      </section>
+      <p class="leaderboard-footnote">Your progress is private until you join. You can leave at any time; your row will disappear from the board.</p>
+    {% endif %}
+    <footer class="site-footer"><span>VANTRO XY</span><span>Keep learning. Cheer each other on.</span></footer>
+  </main>
+  <script src="{% static 'learning/site.js' %}" defer></script>
+</body></html>
