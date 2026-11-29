@@ -555,3 +555,24 @@
     } catch { sessionStorage.removeItem('vantroXY.importedTutorReply'); }
   }
 })();
+
+(() => {
+  const status = document.querySelector('[data-code-copy-status]');
+  document.querySelectorAll('[data-copy-code]').forEach((button) => button.addEventListener('click', async () => {
+    const code = button.closest('.django-code-label')?.nextElementSibling?.querySelector('code')?.textContent;
+    if (!code) return;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(code);
+      } else {
+        const field = document.createElement('textarea'); field.value = code; field.style.position = 'fixed'; field.style.opacity = '0'; document.body.append(field); field.select();
+        const copied = document.execCommand('copy'); field.remove(); if (!copied) throw new Error('Copy not supported');
+      }
+      button.textContent = 'Copied';
+      if (status) status.textContent = 'Code copied. Paste it into the matching file in your project.';
+      window.setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+    } catch {
+      if (status) status.textContent = 'Copy is unavailable here. Select the code block and copy it with your keyboard.';
+    }
+  }));
+})();

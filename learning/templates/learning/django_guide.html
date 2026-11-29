@@ -1,0 +1,81 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-theme="space">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07152c">
+  <title>Django Web Lab | Vantro XY</title>
+  <link rel="stylesheet" href="{% static 'learning/site.css' %}"><link rel="stylesheet" href="{% static 'learning/vantro.css' %}">
+</head>
+<body data-username="{{ user.username|default:'guest' }}">
+  {% include 'learning/sidebar.html' %}
+  <main class="page-shell science-shell vantro-main django-guide-page">
+    <header class="site-header"><a class="wordmark" href="{% url 'learning:home' %}"><span class="brand-mark">v</span><span>vantro <span class="wordmark-light">XY</span></span></a><div class="account-nav"><button class="theme-button" type="button" data-theme-toggle>◐ Theme</button>{% if user.is_authenticated %}<span class="header-note">Welcome, <strong>{{ user.username }}</strong></span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="account-link" type="submit">Log out</button></form>{% else %}<a class="account-link" href="{% url 'login' %}">Log in</a><a class="account-link account-link-primary" href="{% url 'learning:signup' %}">Sign up</a>{% endif %}</div></header>
+    <a class="back-link" href="{% url 'learning:home' %}">← Back to your study space</a>
+    <section class="django-guide-hero"><div><p class="eyebrow">VANTRO XY · CODING LAB</p><h1>Build your first website<br><span>with Django.</span></h1><p>Follow the steps in order. You’ll create a small website on your computer, learn what each file does, and open it in your browser.</p><a href="#step-1" class="django-start-button">Start the guide <span>↓</span></a></div><div class="django-hero-art" aria-hidden="true"><span class="django-art-orbit"></span><span class="django-art-mark">dj</span><span class="django-art-star">✦</span><span class="django-art-code">&lt;/&gt;</span></div></section>
+    <section class="django-prereq"><span>⌘</span><div><strong>What you need</strong><p>A computer, Python, and a terminal. These commands work on macOS, Linux, and Windows PowerShell, with activation commands shown for each.</p></div></section>
+    <section class="django-steps" aria-label="Django website instructions">
+      <article class="django-step" id="step-1"><div class="django-step-number">01</div><div class="django-step-body"><p class="eyebrow">MAKE A PROJECT FOLDER</p><h2>Create a workspace</h2><p>Open Terminal (macOS/Linux) or PowerShell (Windows). Move to a place where you keep projects, then create a new folder.</p><div class="django-code-label"><span>macOS / Linux</span><button type="button" data-copy-code>Copy</button></div><pre><code>{% verbatim %}mkdir my-django-site
+cd my-django-site
+python3 -m venv .venv
+source .venv/bin/activate{% endverbatim %}</code></pre><div class="django-code-label"><span>Windows PowerShell</span><button type="button" data-copy-code>Copy</button></div><pre><code>{% verbatim %}mkdir my-django-site
+cd my-django-site
+py -m venv .venv
+.venv\Scripts\Activate.ps1{% endverbatim %}</code></pre><p class="django-tip">A virtual environment keeps this project’s Python packages separate from other projects.</p></div></article>
+      <article class="django-step" id="step-2"><div class="django-step-number">02</div><div class="django-step-body"><p class="eyebrow">INSTALL DJANGO</p><h2>Add the web framework</h2><p>With the environment active, install Django. The <code>python -m</code> form makes sure pip installs into the Python environment you just activated.</p><div class="django-code-label"><span>Terminal</span><button type="button" data-copy-code>Copy</button></div><pre><code>{% verbatim %}python -m pip install Django{% endverbatim %}</code></pre><p>Check that it installed by printing the version:</p><pre><code>{% verbatim %}python -m django --version{% endverbatim %}</code></pre></div></article>
+      <article class="django-step" id="step-3"><div class="django-step-number">03</div><div class="django-step-body"><p class="eyebrow">CREATE THE DJANGO PROJECT</p><h2>Generate the starting files</h2><p>A Django <strong>project</strong> holds the settings and main URL router for your whole website. The dot at the end means “put the files in this folder.”</p><div class="django-code-label"><span>Terminal</span><button type="button" data-copy-code>Copy</button></div><pre><code>{% verbatim %}django-admin startproject config .
+python manage.py startapp pages{% endverbatim %}</code></pre><p>The first command creates <code>manage.py</code> and the <code>config</code> folder. The second creates a <strong>pages app</strong>, where this website’s page code will live.</p></div></article>
+      <article class="django-step" id="step-4"><div class="django-step-number">04</div><div class="django-step-body"><p class="eyebrow">CONNECT THE APP</p><h2>Tell Django about “pages”</h2><p>Open <code>config/settings.py</code>. Find <code>INSTALLED_APPS</code> and add <code>'pages',</code> inside its list, keeping the comma.</p><div class="django-code-label"><span>config/settings.py</span><button type="button" data-copy-code>Copy</button></div><pre><code>{% verbatim %}INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'pages',
+]{% endverbatim %}</code></pre><p>This registers your app so Django can find its pages and templates.</p></div></article>
+      <article class="django-step" id="step-5"><div class="django-step-number">05</div><div class="django-step-body"><p class="eyebrow">WRITE A VIEW</p><h2>Decide what the page shows</h2><p>Open <code>pages/views.py</code>. A view receives a browser request and returns a response. This one renders an HTML template called <code>home.html</code>.</p><div class="django-code-label"><span>pages/views.py</span><button type="button" data-copy-code>Copy</button></div><pre><code>{% verbatim %}from django.shortcuts import render
+
+
+def home(request):
+    return render(request, "pages/home.html"){% endverbatim %}</code></pre><p><code>request</code> contains information about the visit. <code>render</code> combines your template with any data you pass in.</p></div></article>
+      <article class="django-step" id="step-6"><div class="django-step-number">06</div><div class="django-step-body"><p class="eyebrow">GIVE THE PAGE AN ADDRESS</p><h2>Connect a URL to your view</h2><p>Create a new file named <code>pages/urls.py</code>. It maps the site’s home address to the view you just made.</p><div class="django-code-label"><span>pages/urls.py</span><button type="button" data-copy-code>Copy</button></div><pre><code>{% verbatim %}from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("", views.home, name="home"),
+]{% endverbatim %}</code></pre><p>Now open <code>config/urls.py</code> and include the pages app’s URLs:</p><div class="django-code-label"><span>config/urls.py</span><button type="button" data-copy-code>Copy</button></div><pre><code>{% verbatim %}from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("", include("pages.urls")),
+]{% endverbatim %}</code></pre></div></article>
+      <article class="django-step" id="step-7"><div class="django-step-number">07</div><div class="django-step-body"><p class="eyebrow">BUILD THE HTML PAGE</p><h2>Create your homepage template</h2><p>Make these folders inside the <code>pages</code> app: <code>templates/pages/</code>. In that folder, create <code>home.html</code>.</p><div class="django-code-label"><span>pages/templates/pages/home.html</span><button type="button" data-copy-code>Copy</button></div><pre><code>{% verbatim %}&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;My first Django site&lt;/title&gt;
+  &lt;style&gt;
+    body { font: 18px system-ui; margin: 4rem auto; max-width: 680px; padding: 0 1rem; background: #f2f6ff; color: #17233d; }
+    h1 { color: #3156a4; }
+    a { color: #3156a4; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, Django!&lt;/h1&gt;
+  &lt;p&gt;This page is rendered by my own Django website.&lt;/p&gt;
+  &lt;a href="https://www.djangoproject.com/"&gt;Learn more about Django&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;{% endverbatim %}</code></pre><p>HTML describes the content. The small CSS section sets the font, spacing, and colors.</p></div></article>
+      <article class="django-step" id="step-8"><div class="django-step-number">08</div><div class="django-step-body"><p class="eyebrow">START AND VISIT YOUR SITE</p><h2>Run it on your computer</h2><p>Apply Django’s starter database setup, then start the local development server.</p><div class="django-code-label"><span>Terminal</span><button type="button" data-copy-code>Copy</button></div><pre><code>{% verbatim %}python manage.py migrate
+python manage.py runserver{% endverbatim %}</code></pre><p>Open <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener">http://127.0.0.1:8000/</a> in your browser. Leave the terminal open while you test. Stop the server with <kbd>Control</kbd> + <kbd>C</kbd>.</p><div class="django-success-note"><strong>You built it!</strong><span>Change the heading in <code>home.html</code>, save, and refresh your browser to see the update.</span></div></div></article>
+    </section>
+    <section class="django-next-steps"><div><p class="eyebrow">WHERE TO GO NEXT</p><h2>Add another page</h2><p>Create another view, add a URL path, then link to it from your template. After that, explore forms, databases, user accounts, and static CSS files.</p></div><a href="https://docs.djangoproject.com/en/5.2/intro/tutorial01/" target="_blank" rel="noopener">Read the Django tutorial ↗</a></section>
+    <p class="django-copy-status" data-code-copy-status aria-live="polite"></p>
+    <footer class="site-footer"><span>VANTRO XY · DJANGO WEB LAB</span><span>Make something, learn as you go.</span></footer>
+  </main>
+  <div class="ambient-player" aria-label="Ambient study music"><span class="music-icon">♫</span><label class="music-select-label">Now playing<select data-music-track aria-label="Choose ambient track"><option value="orbit">Orbit · soft pads</option><option value="rain">Rain room · gentle tones</option><option value="dawn">Dawn · warm keys</option></select></label><button type="button" data-music-toggle aria-pressed="false">▶ Play</button><label class="volume-label">Volume<input type="range" min="0" max="100" value="22" data-music-volume aria-label="Music volume"></label></div>
+  <script src="{% static 'learning/site.js' %}" defer></script>
+</body>
+</html>

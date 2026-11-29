@@ -14,4 +14,5 @@ urlpatterns = [
     path('english/', views.subject_detail, {'subject_slug': 'english'}, name='english'),
     path('history/', views.subject_detail, {'subject_slug': 'history'}, name='history'),
     path('geography/', views.subject_detail, {'subject_slug': 'geography'}, name='geography'),
+    path('django/', views.django_guide, name='django_guide'),
 ]

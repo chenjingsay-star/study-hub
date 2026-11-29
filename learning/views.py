@@ -26,6 +26,10 @@ def home(request):
     return render(request, 'learning/home.html', {'subjects': subjects})
 
 
+def django_guide(request):
+    return render(request, 'learning/django_guide.html')
+
+
 def subject_detail(request, subject_slug):
     subject = SUBJECTS.get(subject_slug)
     if not subject:
