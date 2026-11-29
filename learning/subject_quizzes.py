@@ -32,6 +32,7 @@ for slug, subject in SUBJECTS.items():
             choices.insert(answer_position, answer_text)
             questions.append({
                 'prompt': QUESTION_STEMS[index % len(QUESTION_STEMS)].format(topic=topic['title']),
+                'clue': ' '.join(answer_text.split()[:7]) + ' …',
                 'choices': choices,
                 'answer': answer_position,
                 'explanation': answer_text,

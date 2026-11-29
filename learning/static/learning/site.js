@@ -305,6 +305,93 @@
   const owned = new Set(profile.owned || []);
   const quizRuns = new Set(profile.quizRuns || []);
 
+  const yearSelect = document.querySelector('[data-school-year]');
+  const yearForm = document.querySelector('[data-school-year-form]');
+  if (yearSelect && profile.schoolYear) yearSelect.value = profile.schoolYear;
+  const yearLabel = (year) => year === 'K' ? 'Kindergarten' : `Year ${year}`;
+  function yearSettings(year) {
+    const value = year === 'K' ? 0 : Number(year || 7);
+    if (value <= 2) return { band: 'early', notes: value === 0 ? 3 : 4, level: 'foundation', name: 'Early years', copy: 'Start with a few core ideas at a time. Read each note together, talk through a real example, and build confidence before revealing the extra notes.' };
+    if (value <= 5) return { band: 'primary', notes: 6, level: 'foundation', name: 'Primary', copy: 'Begin with six key ideas, connect them to examples you know, then reveal the extra notes when you are ready to stretch.' };
+    if (value <= 8) return { band: 'middle', notes: 8, level: 'high school', name: 'Middle years', copy: 'Review the main ideas first. Compare the extra notes and look for how concepts connect before tackling the quizzes.' };
+    return { band: 'senior', notes: 10, level: 'advanced', name: 'Senior years', copy: 'All notes are shown. Focus on precise vocabulary, relationships between ideas, and evidence for each answer.' };
+  }
+  function applySchoolYear() {
+    const year = profile.schoolYear || '7';
+    const settings = yearSettings(year);
+    document.body.dataset.schoolYear = year;
+    document.querySelectorAll('[data-year-guidance]').forEach((panel) => {
+      panel.querySelector('[data-year-label]').textContent = `${yearLabel(year).toUpperCase()} · ${settings.name.toUpperCase()}`;
+      panel.querySelector('[data-year-heading]').textContent = `${yearLabel(year)} learning path`;
+      panel.querySelector('[data-year-copy]').textContent = profile.schoolYear ? settings.copy : `Choose your year on the homepage. For now, this page is using ${yearLabel(year)} support.`;
+    });
+    document.querySelectorAll('.study-topic-card').forEach((card) => {
+      const notes = [...card.querySelectorAll('.study-sentences li')];
+      notes.forEach((note, index) => { note.hidden = index >= settings.notes; });
+      let more = card.querySelector('[data-year-more]');
+      if (!more) {
+        more = document.createElement('button'); more.type = 'button'; more.className = 'year-more-button'; more.dataset.yearMore = 'true';
+        card.querySelector('.study-sentences')?.after(more);
+      }
+      const expandable = notes.length > settings.notes;
+      more.hidden = !expandable;
+      if (expandable) {
+        const expanded = more.getAttribute('aria-expanded') === 'true';
+        notes.forEach((note, index) => { note.hidden = !expanded && index >= settings.notes; });
+        more.textContent = expanded ? 'Show fewer ideas ↑' : `Show all ${notes.length} ideas ↓`;
+        if (!more.dataset.yearBound) {
+          more.addEventListener('click', () => { more.setAttribute('aria-expanded', String(more.getAttribute('aria-expanded') !== 'true')); applySchoolYear(); });
+          more.dataset.yearBound = 'true';
+        }
+      }
+    });
+    document.querySelectorAll('[data-quiz-id]').forEach((card) => {
+      let guide = card.querySelector('[data-year-quiz-guide]');
+      if (!guide) {
+        guide = document.createElement('p'); guide.className = 'year-quiz-guide'; guide.dataset.yearQuizGuide = 'true';
+        const form = card.querySelector('form');
+        if (form) form.before(guide); else card.append(guide);
+      }
+      const tips = {
+        early: 'Take one question at a time. Use the notes above and ask for help with unfamiliar words.',
+        primary: 'Look back at the notes and explain your choice in your own words.',
+        middle: 'Compare the choices with the notes and look for the most precise match.',
+        senior: 'Evaluate the wording closely and be ready to justify why the other options are weaker.',
+      };
+      guide.textContent = `${yearLabel(year)} quiz support: ${tips[settings.band]}`;
+    });
+    document.querySelectorAll('[data-year-question]').forEach((prompt) => {
+      const clue = prompt.dataset.questionClue;
+      const base = prompt.dataset.basePrompt || prompt.textContent.trim();
+      prompt.dataset.basePrompt = base;
+      if (clue) {
+        const stems = {
+          early: `Find the study note that matches this idea: “${clue}”`,
+          primary: `Which note best matches this clue: “${clue}”?`,
+          middle: `Select the most precise note for: “${clue}”`,
+          senior: `Which statement most accurately expresses: “${clue}”`,
+        };
+        prompt.textContent = stems[settings.band];
+      } else {
+        const instructions = {
+          early: 'Read the question with care, then choose: ',
+          primary: 'Use your notes to help answer: ',
+          middle: 'Compare the options before answering: ',
+          senior: 'Assess each option precisely: ',
+        };
+        prompt.textContent = `${instructions[settings.band]}${base}`;
+      }
+    });
+    document.querySelectorAll('[data-ai-level]').forEach((select) => { select.value = settings.level; });
+  }
+  yearForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    profile.schoolYear = yearSelect.value; save(); applySchoolYear();
+    const status = yearForm.querySelector('[data-school-year-status]');
+    if (status) status.textContent = `${yearLabel(profile.schoolYear)} saved for your subject pages.`;
+  });
+  applySchoolYear();
+
   function markStudy() {
     const today = dateKey();
     const studied = new Set(profile.studiedDays || []);

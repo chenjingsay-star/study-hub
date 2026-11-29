@@ -57,6 +57,8 @@
       <div><strong>200</strong><span>quiz questions to practise</span></div>
     </div>
 
+    <section class="year-learning-panel" data-year-guidance aria-live="polite"><span class="year-panel-icon">◎</span><div><p class="eyebrow" data-year-label>YOUR LEARNING LEVEL</p><h2 data-year-heading>Choose your school year</h2><p data-year-copy>Pick a year on the homepage to set your note support, quiz wording, and tutor level.</p></div><a href="{% url 'learning:home' %}#year-picker-title">Choose year</a></section>
+
     <section class="study-guide-section" aria-labelledby="guide-heading">
       <div class="section-heading science-section-heading">
         <div>
@@ -243,7 +245,7 @@
                 <input type="hidden" name="quiz_id" value="{{ quiz.id }}">
                 {% for question in quiz.questions %}
                   <fieldset class="quiz-question">
-                    <legend><span class="question-number">{{ forloop.counter|stringformat:"02d" }}</span>{{ question.prompt }}</legend>
+                    <legend><span class="question-number">{{ forloop.counter|stringformat:"02d" }}</span><span data-year-question>{{ question.prompt }}</span></legend>
                     <div class="quiz-choices">
                       {% for choice in question.choices %}
                         <label class="quiz-choice" for="{{ quiz.id }}-{{ forloop.parentloop.counter }}-{{ forloop.counter }}">
